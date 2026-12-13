@@ -19,7 +19,7 @@
     <meta property="article:section" content="Release notes">
     <meta itemprop="name" content="Elementum">
     <meta itemprop="description" content="plugin.video.elementum, from whatsnew.txt">
-    <meta itemprop="wordCount" content="6919">
+    <meta itemprop="wordCount" content="7725">
     <title>Elementum</title>
     <link href="/images/favicon.17e21708ef9569adad529152502f51273b612ca56178a45a31665c6ecfbe90ef.png" rel="icon" type="image/png">
     <link href="/css/auto-complete/auto-complete.min.19b8eb7faa53e727a407aa2d781e21185a35cfc9330628acc11df190f919f003.css" rel="stylesheet">
@@ -27,7 +27,7 @@
     <script src="/js/search-lunr.min.9897ffe790e716e8b90e4a9e200dce63c2603e69a9eec9bbdce6a483811ea180.js" defer></script>
     <script src="/js/search.min.4bcf60afa00d9f5c3adf08ff55811ce4cc679bd6d4b5747d674667994ee1debb.js" defer></script>
     <script type="application/json" id="R-search-config">{
-      "indexFile": "searchindex.en.min.c4c4c7f8af7a3bd922e946ca679a25e7f2094affcfa0fbb2658817e00fe28dc9.js"
+      "indexFile": "searchindex.en.min.7ff8a60eac1a5a5b8089f45a241dbed7c9a1e6670e8c6f45c831b681f6aeabe8.js"
     }</script>
     <script src="/js/lunr/lunr.min.75e90b6cec204a54a07060b42ec82f3816430c63ffd689d1e9771f469dc493dd.js" defer></script>
     <script src="/js/lunr/lunr.stemmer.support.min.5ff7b6bd53462911fc1311c09f654085b748338aced249e719c0b16fda0b90fb.js" defer></script>
@@ -253,6 +253,37 @@
 
 <h1 id="elementum">Elementum</h1>
 
+<h3 id="01120---2026-12-13">0.1.120 - 2026-12-13<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard" aria-label="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg" aria-hidden="true"></i></button></span></h3>
+<ul>
+<li>Added a JSON API (/api) to Elementum for clients that are not Kodi, like the Samsung TV app, with Swagger UI at /api/docs. It uses the login and password from &ldquo;Addon Startup → Authorization → Remote host login/password&rdquo;. Set a login on any network you do not fully trust.</li>
+<li>Elementum dialogs, questions and notifications can now be shown by such a client too (UI host). Kodi is asked only when no client is connected.</li>
+<li>Settings are now also written to settings.json in the addon profile for the Elementum binary and shared library, and are rewritten whenever you change them. Elementum can start from this file without Kodi.</li>
+<li>Elementum can now search trackers itself, with the providers of Burst and without the Burst add-on. Choose it in &ldquo;Search torrents with&rdquo; in the Providers settings; &ldquo;Automatic&rdquo; keeps provider add-ons while Kodi is connected. Its providers, logins, mirrors and filters are in &ldquo;Built-in search settings&rdquo; in the main menu of Elementum. Burst settings can be imported on the first search, and cookie sync works there too, with GitHub sign-in by code.</li>
+<li>Built-in search settings show the state of every entry on a second line, providers with their icons, and the GitHub user and active Gist of the cookie sync. Burst settings can also be imported later from there, without losing what was set.</li>
+<li>Provider icons are shown for results of the built-in search, also when Elementum runs in WSL next to Kodi on Windows.</li>
+<li>The login window of Trakt, Simkl, MDBList and Scrob closes by itself once the code is accepted, and shows the time left on the code.</li>
+<li>Elementum translates its texts itself, in the language Kodi currently shows, and carries its own translations, so they also work without the add-on.</li>
+<li>Tokens refreshed by Elementum (ie. Trakt, OpenSubtitles) are saved back to settings.json, without restarting services.</li>
+<li>Passwords, tokens and other secrets are masked in Elementum logs.</li>
+<li>Web pages you visit can no longer make your browser control Elementum (ie. call /shutdown or start playback): such requests are refused. The Web UI, Kodi, players and the JSON API work as before.</li>
+<li>Fixed a search that could stay on &ldquo;Resolving torrent files&rdquo; forever when some torrents took long to resolve.</li>
+<li>Fixed the download folder when Elementum runs in WSL next to Kodi on Windows.</li>
+<li>The shows of an actor no longer include reality shows, talk shows and other appearances as themselves.</li>
+<li>Fixed Kodi using more and more CPU and memory the longer it runs: two Elementum threads made Kodi keep every notification queued forever. (Thanks to @enderyildirim)</li>
+<li>Added &ldquo;Keep an extra buffer for already played video&rdquo; to memory storage settings: up to 50% more memory keeps the pieces you have just watched, so a short seek back does not download them again. Off by default. (Thanks to @andresiko)</li>
+<li>Torrents find peers faster, especially behind a VPN: dead trackers were removed from the built-in list, and &ldquo;Add extra trackers&rdquo; now defaults to &ldquo;Best trackers&rdquo; instead of &ldquo;All known trackers&rdquo;. Each tracker name had to be looked up one at a time, and dead ones held up the rest for about 10 seconds each.</li>
+<li>Fixed Elementum opening a new connection to Kodi&rsquo;s JSON-RPC every second during playback, which filled kodi.log with &ldquo;New connection added&rdquo; / &ldquo;Disconnection detected&rdquo; lines.</li>
+<li>Seeking, especially back, continues faster: the piece the player waits for is downloaded before pieces still pending from the earlier position, and memory storage no longer throws away the pieces of the new position right after a seek. (Thanks to @andresiko)</li>
+<li>Elementum stops waiting for a piece once the player has closed the stream.</li>
+<li>Fixed playback being stopped and the torrent removed when a tracker sync (ie. Trakt) saved the resume point of a library item while it was paused.</li>
+<li>In remote mode, with Kodi on another machine, links to leftover files, extra audio tracks, provider callbacks and the status page point to Elementum again, not to Kodi.</li>
+<li>Fixed Elementum hanging on reading an expired cache entry, which made every following listing wait forever. (Thanks to @andresiko)</li>
+<li>Fixed Elementum not restarting when one of its loops was stuck waiting for Kodi, after which listings showed only the movies already in cache.</li>
+<li>Elementum no longer starts about 10 seconds late behind a VPN that blocks the local DNS server, when internal DNS is turned off.</li>
+<li>Cookie sync of the built-in search renews its GitHub sign-in by itself, as GitHub now expires sign-ins after 8 hours. If that fails, choosing a Gist asks to sign in again instead of showing &ldquo;No Gists found&rdquo;.</li>
+<li>Signing in to Scrob with a device token now says that an API key is needed, instead of failing with &ldquo;invalid character &lsquo;&lt;&rsquo;&rdquo;.</li>
+<li>Movies in lists keep their year when Kodi shows the list again, for example after a full screen trailer, instead of &ldquo;Year: Not available&rdquo;. (Thanks to @andresiko)</li>
+</ul>
 <h3 id="01119---2026-11-06">0.1.119 - 2026-11-06<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard" aria-label="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg" aria-hidden="true"></i></button></span></h3>
 <ul>
 <li>Added &ldquo;Test search providers&rdquo; to &ldquo;Providers&rdquo; settings: choose a movie, TV show episode or season, anime episode or a text query, and every enabled search provider is tested at once. For each provider you see whether it responded in time, how many results it returned from each site, which results cannot be used and why (ie. torrent file cannot be downloaded or magnet link has no info hash), and the requests it made through the internal proxy with their status.</li>

@@ -19,7 +19,7 @@
     <meta property="article:section" content="Configuration">
     <meta itemprop="name" content="Command-line options :: Elementum">
     <meta itemprop="description" content="Running Elementum yourself: flags, the settings file, client-server mode">
-    <meta itemprop="wordCount" content="946">
+    <meta itemprop="wordCount" content="970">
     <title>Command-line options :: Elementum</title>
     <link href="/images/favicon.17e21708ef9569adad529152502f51273b612ca56178a45a31665c6ecfbe90ef.png" rel="icon" type="image/png">
     <link href="/css/auto-complete/auto-complete.min.19b8eb7faa53e727a407aa2d781e21185a35cfc9330628acc11df190f919f003.css" rel="stylesheet">
@@ -27,7 +27,7 @@
     <script src="/js/search-lunr.min.9897ffe790e716e8b90e4a9e200dce63c2603e69a9eec9bbdce6a483811ea180.js" defer></script>
     <script src="/js/search.min.4bcf60afa00d9f5c3adf08ff55811ce4cc679bd6d4b5747d674667994ee1debb.js" defer></script>
     <script type="application/json" id="R-search-config">{
-      "indexFile": "searchindex.en.min.c4c4c7f8af7a3bd922e946ca679a25e7f2094affcfa0fbb2658817e00fe28dc9.js"
+      "indexFile": "searchindex.en.min.7ff8a60eac1a5a5b8089f45a241dbed7c9a1e6670e8c6f45c831b681f6aeabe8.js"
     }</script>
     <script src="/js/lunr/lunr.min.75e90b6cec204a54a07060b42ec82f3816430c63ffd689d1e9771f469dc493dd.js" defer></script>
     <script src="/js/lunr/lunr.stemmer.support.min.5ff7b6bd53462911fc1311c09f654085b748338aced249e719c0b16fda0b90fb.js" defer></script>
@@ -269,7 +269,7 @@ as a Linux daemon or Windows service, or for a platform that has no Elementum bi
 Flags with a list type can be repeated, e.g. <code>-listenInterfaces=eth0 -listenInterfaces=wlan0</code>.</p>
 <p>The list below is generated from the source of the latest release.</p>
 
-<p><em>From elementum v0.1.119.</em></p>
+<p><em>From elementum v0.1.120.</em></p>
 <table>
 <thead><tr><th>Flag</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
 <tbody>
@@ -287,19 +287,19 @@ Disable functionality that checks whether parent process is alive</td></tr>
 List of interfaces/IPs to use for libtorrent listen_interfaces</td></tr>
 <tr><td><code>-outgoingInterfaces</code></td><td>string, repeat the flag for several values</td><td></td><td>List of interfaces/IPs to use for libtorrent outgoing_interfaces</td></tr>
 <tr><td><code>-remoteHost</code></td><td>string</td><td></td><td>
-Remote host IP or Hostname (Host with plugin.video.elementum running)</td></tr>
-<tr><td><code>-remotePort</code></td><td>int</td><td>65221</td><td>Remote host Port (Host with plugin.video.elementum running)</td></tr>
+Kodi host IP or Hostname, when Kodi with plugin.video.elementum runs on another machine</td></tr>
+<tr><td><code>-remotePort</code></td><td>int</td><td>65221</td><td>Kodi host Port, when Kodi with plugin.video.elementum runs on another machine</td></tr>
 <tr><td><code>-serverExternalIp</code></td><td>string</td><td></td><td>
 Set to external IP if you run server behind NAT (e.g. in container with NAT network), so elementum will use this IP in replies and will not try to identify Kodi&#39;s IP based on client&#39;s IP</td></tr>
 <tr><td><code>-localHost</code></td><td>string</td><td></td><td>
-Local host IP (IP that would be used for running Elementum HTTP server on a local host)</td></tr>
-<tr><td><code>-localPort</code></td><td>int</td><td>65220</td><td>Local host Port (Port that would be used for running Elementum HTTP server on a local host)</td></tr>
-<tr><td><code>-localLogin</code></td><td>string</td><td></td><td>Local host Login (To use for authentication from plugin.video.elementum calls)</td></tr>
-<tr><td><code>-localPassword</code></td><td>string</td><td></td><td>Local host Password (To use for authentication from plugin.video.elementum calls)</td></tr>
+IP the Elementum HTTP server listens on (JSON API, Kodi add-on routes, Web UI, streams)</td></tr>
+<tr><td><code>-localPort</code></td><td>int</td><td>65220</td><td>Port the Elementum HTTP server listens on</td></tr>
+<tr><td><code>-localLogin</code></td><td>string</td><td></td><td>Login required from every client of the HTTP server (API clients and the Kodi add-on); empty login and password mean no authentication</td></tr>
+<tr><td><code>-localPassword</code></td><td>string</td><td></td><td>Password required from every client of the HTTP server</td></tr>
 <tr><td><code>-logPath</code></td><td>string</td><td></td><td>
 Log file location path</td></tr>
 <tr><td><code>-configPath</code></td><td>string</td><td></td><td>
-Custom path to Elementum config (Yaml or JSON format)</td></tr>
+Settings file (Yaml or JSON) to run without Kodi settings; created with defaults when missing (settings-file-v1: polled, write-back; env ELEMENTUM_CONFIG_PATH is used when this is empty)</td></tr>
 <tr><td><code>-addonPath</code></td><td>string</td><td></td><td>Custom path to addon folder (where Kodi stored files, coming with addon zip)</td></tr>
 <tr><td><code>-profilePath</code></td><td>string</td><td></td><td>Custom path to addon files folder (where Elementum will write data)</td></tr>
 <tr><td><code>-tempPath</code></td><td>string</td><td></td><td>Custom path to temp folder (where Elementum will write temporary files)</td></tr>

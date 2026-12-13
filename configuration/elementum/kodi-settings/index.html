@@ -19,7 +19,7 @@
     <meta property="article:section" content="Configuration">
     <meta itemprop="name" content="Kodi add-on settings :: Elementum">
     <meta itemprop="description" content="Every setting in Add-ons → Elementum → Configure">
-    <meta itemprop="wordCount" content="2936">
+    <meta itemprop="wordCount" content="2968">
     <title>Kodi add-on settings :: Elementum</title>
     <link href="/images/favicon.17e21708ef9569adad529152502f51273b612ca56178a45a31665c6ecfbe90ef.png" rel="icon" type="image/png">
     <link href="/css/auto-complete/auto-complete.min.19b8eb7faa53e727a407aa2d781e21185a35cfc9330628acc11df190f919f003.css" rel="stylesheet">
@@ -27,7 +27,7 @@
     <script src="/js/search-lunr.min.9897ffe790e716e8b90e4a9e200dce63c2603e69a9eec9bbdce6a483811ea180.js" defer></script>
     <script src="/js/search.min.4bcf60afa00d9f5c3adf08ff55811ce4cc679bd6d4b5747d674667994ee1debb.js" defer></script>
     <script type="application/json" id="R-search-config">{
-      "indexFile": "searchindex.en.min.c4c4c7f8af7a3bd922e946ca679a25e7f2094affcfa0fbb2658817e00fe28dc9.js"
+      "indexFile": "searchindex.en.min.7ff8a60eac1a5a5b8089f45a241dbed7c9a1e6670e8c6f45c831b681f6aeabe8.js"
     }</script>
     <script src="/js/lunr/lunr.min.75e90b6cec204a54a07060b42ec82f3816430c63ffd689d1e9771f469dc493dd.js" defer></script>
     <script src="/js/lunr/lunr.stemmer.support.min.5ff7b6bd53462911fc1311c09f654085b748338aced249e719c0b16fda0b90fb.js" defer></script>
@@ -262,7 +262,7 @@ The list is generated from the add-on&rsquo;s <code>settings.xml</code> of the l
 <li>Rows in <em>italics</em> are hints Kodi shows inside the settings dialog.</li>
 </ul>
 <p>Some settings are only visible when another one is enabled (for example, memory size only for the Memory storage).</p>
-<p><em>From plugin.video.elementum v0.1.119.</em></p>
+<p><em>From plugin.video.elementum v0.1.120.</em></p>
 <h2>General</h2>
 <table>
 <thead><tr><th>Setting</th><th>ID</th><th>Type</th><th>Default</th><th>Values</th></tr></thead>
@@ -286,6 +286,7 @@ The list is generated from the add-on&rsquo;s <code>settings.xml</code> of the l
 <tr><td colspan="5"><em>Minimum - 40MB, Default - 8%, Maximum - 15%</em></td></tr>
 <tr><td>Memory size to use for each torrent, Mb</td><td><code>memory_size</code></td><td>number</td><td>100</td><td></td></tr>
 <tr><td>Automatically adjust memory size for heavy torrents, if possible</td><td><code>auto_adjust_memory_size</code></td><td>bool</td><td>true</td><td></td></tr>
+<tr><td>Keep an extra buffer for already played video, % of memory size</td><td><code>memory_played_buffer</code></td><td>slider</td><td>0</td><td>0 – 50</td></tr>
 <tr><td colspan="5"><em>Create usual files on the file system and write to them. Needs selected file&#39;s full size to be available on the disk!</em></td></tr>
 <tr><td colspan="5"><em>Using device&#39;s memory to download parts of the torrent. Disk is used only to download and save .torrent file,</em></td></tr>
 <tr><td colspan="5"><em>so can be any storage. For 1gb memory devices 100mb is enough for memory storage, 200-250mb for bigger devices.</em></td></tr>
@@ -442,7 +443,7 @@ The list is generated from the add-on&rsquo;s <code>settings.xml</code> of the l
 <tr><td>Use libtorrent.config to override torrent engine settings</td><td><code>use_libtorrent_config</code></td><td>bool</td><td>true</td><td></td></tr>
 <tr><td colspan="5"><em>Located at USERDATA/plugin.video.elementum/libtorrent.config file Settings apply automatically. Visit https://libtorrent.org for info.</em></td></tr>
 <tr><td>Remove original trackers from torrent</td><td><code>remove_original_trackers</code></td><td>bool</td><td>false</td><td></td></tr>
-<tr><td>Add extra trackers</td><td><code>add_extra_trackers</code></td><td>enum</td><td>All known trackers</td><td>None / All known trackers / Best trackers / Minimum set</td></tr>
+<tr><td>Add extra trackers</td><td><code>add_extra_trackers</code></td><td>enum</td><td>Best trackers</td><td>None / All known trackers / Best trackers / Minimum set</td></tr>
 <tr><td>Modify trackers in torrent</td><td><code>modify_trackers_strategy</code></td><td>enum</td><td>At the time of adding</td><td>At the time of adding / Every time</td></tr>
 <tr><td>Enable libtorrent logging</td><td><code>use_libtorrent_logging</code></td><td>bool</td><td>false</td><td></td></tr>
 <tr><td>Libtorrent settings profile</td><td><code>libtorrent_profile</code></td><td>enum</td><td>Default</td><td>Default / Minimal memory / High speed</td></tr>
@@ -552,6 +553,7 @@ The list is generated from the add-on&rsquo;s <code>settings.xml</code> of the l
 <tr><td>Cache stream search results</td><td><code>use_cache_search</code></td><td>bool</td><td>false</td><td></td></tr>
 <tr><td>Cache search results duration, seconds</td><td><code>cache_search_duration</code></td><td>number</td><td>180</td><td></td></tr>
 <tr><th colspan="5">Providers</th></tr>
+<tr><td>Search torrents with</td><td><code>providers_source</code></td><td>enum</td><td>Automatic</td><td>Automatic / Built-in search / Provider add-ons / Both</td></tr>
 <tr><td>Test search providers</td><td><code>action_providers_diagnose</code></td><td>action</td><td></td><td></td></tr>
 <tr><td>Disable providers that failed health check</td><td><code>provider_disable_failing</code></td><td>bool</td><td>false</td><td></td></tr>
 <tr><td>Allowed failures before provider is disabled</td><td><code>provider_allowed_failures</code></td><td>slider</td><td>3</td><td>0 – 10</td></tr>
