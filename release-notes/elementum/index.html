@@ -19,7 +19,7 @@
     <meta property="article:section" content="Release notes">
     <meta itemprop="name" content="Elementum">
     <meta itemprop="description" content="plugin.video.elementum, from whatsnew.txt">
-    <meta itemprop="wordCount" content="7725">
+    <meta itemprop="wordCount" content="8177">
     <title>Elementum</title>
     <link href="/images/favicon.17e21708ef9569adad529152502f51273b612ca56178a45a31665c6ecfbe90ef.png" rel="icon" type="image/png">
     <link href="/css/auto-complete/auto-complete.min.19b8eb7faa53e727a407aa2d781e21185a35cfc9330628acc11df190f919f003.css" rel="stylesheet">
@@ -27,7 +27,7 @@
     <script src="/js/search-lunr.min.9897ffe790e716e8b90e4a9e200dce63c2603e69a9eec9bbdce6a483811ea180.js" defer></script>
     <script src="/js/search.min.4bcf60afa00d9f5c3adf08ff55811ce4cc679bd6d4b5747d674667994ee1debb.js" defer></script>
     <script type="application/json" id="R-search-config">{
-      "indexFile": "searchindex.en.min.7ff8a60eac1a5a5b8089f45a241dbed7c9a1e6670e8c6f45c831b681f6aeabe8.js"
+      "indexFile": "searchindex.en.min.29f8c9aeaca29d154db62269c0117849787b4decfb7c90f1639b1f4ec58aa21b.js"
     }</script>
     <script src="/js/lunr/lunr.min.75e90b6cec204a54a07060b42ec82f3816430c63ffd689d1e9771f469dc493dd.js" defer></script>
     <script src="/js/lunr/lunr.stemmer.support.min.5ff7b6bd53462911fc1311c09f654085b748338aced249e719c0b16fda0b90fb.js" defer></script>
@@ -253,6 +253,25 @@
 
 <h1 id="elementum">Elementum</h1>
 
+<h3 id="01121---2026-12-23">0.1.121 - 2026-12-23<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard" aria-label="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg" aria-hidden="true"></i></button></span></h3>
+<ul>
+<li>Added a Jellyfin library mirror in &ldquo;General → Jellyfin&rdquo;: Elementum keeps a copy of its library in a folder for Jellyfin, with .strm files that play through Elementum, and tells Jellyfin what changed. Watched state is synced both ways with the chosen Jellyfin user, and Elementum notifications are shown on that user&rsquo;s Jellyfin clients.</li>
+<li>Added &ldquo;Make Elementum available at elementum.local in the local network&rdquo; to &ldquo;Addon Startup → Addon Connectivity&rdquo;: open <a href="http://elementum.local:65220" rel="external">http://elementum.local:65220</a> in a browser on the same network. Off by default. Opening Elementum&rsquo;s address in a browser now shows the Web UI.</li>
+<li>Web UI: when an added torrent or magnet has several files, you choose them in the Web UI instead of a Kodi dialog. The Files tab of a torrent shows which files are downloaded, with a switch for each.</li>
+<li>Fixed Web UI torrent actions failing when no Kodi was connected.</li>
+<li>More questions, progress and notifications (library, trackers, torrents, providers) are shown by a connected client like the Samsung TV app. Questions about Kodi&rsquo;s library still go to Kodi.</li>
+<li>Elementum now uses libtorrent 1.2. On Raspberry Pi 1 and Zero (linux armv6) it needs Raspberry Pi OS 11 (Bullseye) or newer.</li>
+<li>Elementum keeps its listen port and NAT-PMP port mapping when settings are reloaded (ie. after a token refresh), so peers do not lose it. Fixed torrents finding no peers when the gateway did not answer NAT-PMP.</li>
+<li>Multi-season torrents: episodes with the same number in several seasons are told apart by their season folder, so the right file plays without choosing it by hand. (Thanks to @vasilky3)</li>
+<li>Lists keep their view on the next page, in a genre or a search, instead of taking the view of another Elementum menu or another add-on.</li>
+<li>Fixed Kodi&rsquo;s library not getting new episodes until Kodi was restarted, when Kodi was closed during a library scan or did not get Elementum&rsquo;s request (ie. running on another machine). The periodic library update now also runs with &ldquo;Enable synchronization while playback&rdquo; turned off.</li>
+<li>Fixed Elementum reloading itself after a token refresh (ie. Trakt).</li>
+<li>Fixed playback with memory storage and no download folder when Elementum starts from settings.json. (Thanks to @vasilky3)</li>
+<li>Fixed Elementum not starting from settings.json when the torrents or library folder is empty.</li>
+<li>The error shown when the Subtitles folder cannot be created now names the folder and the reason. (Thanks to @srprogrammer)</li>
+<li>Fixed a frequent Kodi crash after stopping playback: Elementum no longer refreshes a list that Kodi is still loading.</li>
+<li>Fixed lists of a Kodi on another machine never loading while the Kodi next to Elementum did not answer: resume points are now saved to the Kodi that opens the list, and calls to Kodi give up after 2 minutes.</li>
+</ul>
 <h3 id="01120---2026-12-13">0.1.120 - 2026-12-13<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard" aria-label="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg" aria-hidden="true"></i></button></span></h3>
 <ul>
 <li>Added a JSON API (/api) to Elementum for clients that are not Kodi, like the Samsung TV app, with Swagger UI at /api/docs. It uses the login and password from &ldquo;Addon Startup → Authorization → Remote host login/password&rdquo;. Set a login on any network you do not fully trust.</li>
