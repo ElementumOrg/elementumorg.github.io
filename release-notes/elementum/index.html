@@ -19,7 +19,7 @@
     <meta property="article:section" content="Release notes">
     <meta itemprop="name" content="Elementum">
     <meta itemprop="description" content="plugin.video.elementum, from whatsnew.txt">
-    <meta itemprop="wordCount" content="8408">
+    <meta itemprop="wordCount" content="8708">
     <title>Elementum</title>
     <link href="/images/favicon.17e21708ef9569adad529152502f51273b612ca56178a45a31665c6ecfbe90ef.png" rel="icon" type="image/png">
     <link href="/css/auto-complete/auto-complete.min.19b8eb7faa53e727a407aa2d781e21185a35cfc9330628acc11df190f919f003.css" rel="stylesheet">
@@ -27,7 +27,7 @@
     <script src="/js/search-lunr.min.9897ffe790e716e8b90e4a9e200dce63c2603e69a9eec9bbdce6a483811ea180.js" defer></script>
     <script src="/js/search.min.4bcf60afa00d9f5c3adf08ff55811ce4cc679bd6d4b5747d674667994ee1debb.js" defer></script>
     <script type="application/json" id="R-search-config">{
-      "indexFile": "searchindex.en.min.023b67e31c3b5c0145e665c34a2212ef0e9ab43926aed65fddf8dc8c118b8b02.js"
+      "indexFile": "searchindex.en.min.d3c583f677aebb7373fff9697d9d0ae459ccba2f88a2892f61a29a1780a126c1.js"
     }</script>
     <script src="/js/lunr/lunr.min.75e90b6cec204a54a07060b42ec82f3816430c63ffd689d1e9771f469dc493dd.js" defer></script>
     <script src="/js/lunr/lunr.stemmer.support.min.5ff7b6bd53462911fc1311c09f654085b748338aced249e719c0b16fda0b90fb.js" defer></script>
@@ -253,6 +253,22 @@
 
 <h1 id="elementum">Elementum</h1>
 
+<h3 id="01123---2026-12-24">0.1.123 - 2026-12-24<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard" aria-label="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg" aria-hidden="true"></i></button></span></h3>
+<ul>
+<li>New Web UI, shared with the Samsung and LG TV app: browse movies, shows and lists (as posters or as a list), search, see details, seasons, actors and images, and play in the browser or in a chosen Kodi. It fits phones too.</li>
+<li>Web UI can add to and remove from the library, the watchlist and the collection, and mark as watched.</li>
+<li>Web UI torrents: the details, files, pieces, sorting, bulk actions and adding by link or file stay, in the new design. Elementum settings and the built-in search settings are there as well.</li>
+<li>The refresh interval of the torrents list is not configurable any more, it is always 3 seconds.</li>
+<li>Web UI library can be filtered by genre, country, language and watched status, and sorted by date added, last watched, title, year and rating.</li>
+<li>Web UI plays TV channels of IPTV playlists (M3U), which can be added by address, file path or upload.</li>
+<li>Web UI shows a TV guide (XMLTV) for these channels: what is on, what is next and the days ahead.</li>
+<li>Web UI opens the guide and a list of channels over the playing channel (hold Enter, or OK on a TV remote). A channel is opened once and closed on pause, as IPTV providers limit parallel streams.</li>
+<li>Web UI and the TV app say when Elementum is too old for them.</li>
+<li>Web UI torrents show the movie or episode they were added for.</li>
+<li>Web UI shows what is new in it and in Elementum: &ldquo;Settings → What&rsquo;s new&rdquo;.</li>
+<li>Trakt shows progress opens faster with many watched shows, and one show that Trakt fails to return no longer breaks the whole list.</li>
+<li>Fixed the forwarded port (NAT-PMP) changing every minute with VPNs that choose the port themselves (ie. ProtonVPN), so peers can keep connecting.</li>
+</ul>
 <h3 id="01122---2026-12-24">0.1.122 - 2026-12-24<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard" aria-label="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg" aria-hidden="true"></i></button></span></h3>
 <ul>
 <li>Torrents are now searched with Elementum&rsquo;s built-in search by default (&ldquo;Search torrents with&rdquo;: &ldquo;Automatic&rdquo; now means &ldquo;Built-in search&rdquo;), also from a Kodi on another machine. Provider add-ons like Burst are used only with &ldquo;Provider add-ons&rdquo; or &ldquo;Both&rdquo;, and the Burst add-on is installed only then. On the first search Elementum offers to import the Burst add-on&rsquo;s settings.</li>
