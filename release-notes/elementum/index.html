@@ -19,7 +19,7 @@
     <meta property="article:section" content="Release notes">
     <meta itemprop="name" content="Elementum">
     <meta itemprop="description" content="plugin.video.elementum, from whatsnew.txt">
-    <meta itemprop="wordCount" content="8708">
+    <meta itemprop="wordCount" content="9395">
     <title>Elementum</title>
     <link href="/images/favicon.17e21708ef9569adad529152502f51273b612ca56178a45a31665c6ecfbe90ef.png" rel="icon" type="image/png">
     <link href="/css/auto-complete/auto-complete.min.19b8eb7faa53e727a407aa2d781e21185a35cfc9330628acc11df190f919f003.css" rel="stylesheet">
@@ -27,7 +27,7 @@
     <script src="/js/search-lunr.min.9897ffe790e716e8b90e4a9e200dce63c2603e69a9eec9bbdce6a483811ea180.js" defer></script>
     <script src="/js/search.min.4bcf60afa00d9f5c3adf08ff55811ce4cc679bd6d4b5747d674667994ee1debb.js" defer></script>
     <script type="application/json" id="R-search-config">{
-      "indexFile": "searchindex.en.min.bb5f8d6da1e91c097149808055905001a79dd356c32c59d33a8bdb5d62094b19.js"
+      "indexFile": "searchindex.en.min.43fff9ec0f7f917529e5832521a14fd68297e8a6c87de06f5e6465c79271c880.js"
     }</script>
     <script src="/js/lunr/lunr.min.75e90b6cec204a54a07060b42ec82f3816430c63ffd689d1e9771f469dc493dd.js" defer></script>
     <script src="/js/lunr/lunr.stemmer.support.min.5ff7b6bd53462911fc1311c09f654085b748338aced249e719c0b16fda0b90fb.js" defer></script>
@@ -253,6 +253,35 @@
 
 <h1 id="elementum">Elementum</h1>
 
+<h3 id="01124---2026-12-29">0.1.124 - 2026-12-29<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard" aria-label="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg" aria-hidden="true"></i></button></span></h3>
+<ul>
+<li>Fixed buffering staying at 98-99% for up to a minute while many seeds are connected, mostly for the next episode of a season pack with memory storage. (Thanks to @KieranDevvs)</li>
+<li>Memory storage: fixed crashes and pieces that never finished downloading once the memory is full, mostly after seeking, and healthy peers being banned for corrupt data. (Thanks to @KieranDevvs)</li>
+<li>Fixed HTTPS trackers not working on Linux (LibreELEC, CoreELEC) since 0.1.121, so torrents with only such trackers did not start. Their certificates are not validated, as before 0.1.121; a new setting in the BitTorrent category enables it.</li>
+<li>Fixed Elementum not starting torrents on LG webOS (linux_armv7_softfp), and the library startup mode failing on 32-bit ARM Linux, both since 0.1.121.</li>
+<li>Cancelling the buffering works at once, also when Kodi is slow to answer, and while waiting for the metadata of a magnet or unpacking a RAR archive. (Thanks to @KieranDevvs)</li>
+<li>After cancelling an episode Kodi no longer starts to buffer the next one: its video playlist is cleared, unless something is playing. (Thanks to @KieranDevvs)</li>
+<li>Web UI and the TV app ask Elementum&rsquo;s playback questions on the device that plays, as Kodi does: use a torrent Elementum already has, continue from where you stopped, and keep downloading or delete the files after stopping.</li>
+<li>Web UI and the TV app ask before adding a movie or show that was removed from the library, and offer to import the Burst add-on&rsquo;s settings on the first search. Back on a yes/no question means No.</li>
+<li>The language chosen in the Web UI or the TV app is now kept by Elementum and used by all apps connected to it, so it no longer switches back by itself.</li>
+<li>Web UI: choose the tracker (Trakt, Simkl, MDBList, Scrob) next to linking its account.</li>
+<li>Web UI: Elementum settings are easier to read, with what each category holds, a panel for every section and switches for on and off.</li>
+<li>Web UI: the list of channels over the playing channel shows the programme on its own line, so a long channel name no longer hides it.</li>
+<li>Web UI: new &ldquo;Settings → Storage&rdquo; shows the disk usage and the leftover files in the download folder, which belong to no torrent in Elementum, and deletes the chosen ones. It needs no Kodi.</li>
+<li>Web UI: a click on a leftover video or audio file plays it in the browser, or offers it as a download.</li>
+<li>Web UI and the TV app: new advanced search, by title, years, genres, countries, languages and cast.</li>
+<li>Web UI and the TV app: new lists &ldquo;Most Voted&rdquo;, &ldquo;Random&rdquo; and &ldquo;IMDB Top 250&rdquo;, and Trakt&rsquo;s calendars, yours and those of everyone.</li>
+<li>Web UI and the TV app: a torrent can be re-checked, and assigned to a movie, a season or an episode.</li>
+<li>Web UI: new &ldquo;Torrents → Torrents history&rdquo; to download or play earlier torrents again. It needs no Kodi.</li>
+<li>Web UI does not show the settings buttons &ldquo;Diagnose providers&rdquo; and &ldquo;Remove duplicates&rdquo; when no Kodi is connected, as they work on Kodi itself.</li>
+<li>&ldquo;IMDB Top 250&rdquo; shows the right movies again. The TMDB list it used now has other movies, so it is taken from Trakt.</li>
+<li>Adding a torrent that Elementum already has no longer forgets the movie or episode it is for.</li>
+<li>Leftover files are listed only after Elementum loaded its torrents, so their files are not offered for deletion right after the start. Elementum&rsquo;s own folders inside the download folder are not listed either.</li>
+<li>Fixed &ldquo;Status&rdquo;, library update, tracker synchronization and tracker deauthorization in the Elementum settings of the Web UI doing nothing without Kodi.</li>
+<li>Web UI: new &ldquo;Settings → Support&rdquo; with links to the documentation and to reporting an issue, and a button that uploads the log and shows a link to add to the issue.</li>
+<li>Fixed the log upload being empty without Kodi (it now has Elementum&rsquo;s own log, when it runs with -logPath, as in Docker) and when a login for remote connections is set.</li>
+<li>The debug log (/debug/bundle) no longer contains the login and password for remote connections. If you shared such a log, change the password.</li>
+</ul>
 <h3 id="01123---2026-12-24">0.1.123 - 2026-12-24<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard" aria-label="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg" aria-hidden="true"></i></button></span></h3>
 <ul>
 <li>New Web UI, shared with the Samsung and LG TV app: browse movies, shows and lists (as posters or as a list), search, see details, seasons, actors and images, and play in the browser or in a chosen Kodi. It fits phones too.</li>

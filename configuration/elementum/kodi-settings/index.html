@@ -19,7 +19,7 @@
     <meta property="article:section" content="Configuration">
     <meta itemprop="name" content="Kodi add-on settings :: Elementum">
     <meta itemprop="description" content="Every setting in Add-ons → Elementum → Configure">
-    <meta itemprop="wordCount" content="3030">
+    <meta itemprop="wordCount" content="3038">
     <title>Kodi add-on settings :: Elementum</title>
     <link href="/images/favicon.17e21708ef9569adad529152502f51273b612ca56178a45a31665c6ecfbe90ef.png" rel="icon" type="image/png">
     <link href="/css/auto-complete/auto-complete.min.19b8eb7faa53e727a407aa2d781e21185a35cfc9330628acc11df190f919f003.css" rel="stylesheet">
@@ -27,7 +27,7 @@
     <script src="/js/search-lunr.min.9897ffe790e716e8b90e4a9e200dce63c2603e69a9eec9bbdce6a483811ea180.js" defer></script>
     <script src="/js/search.min.4bcf60afa00d9f5c3adf08ff55811ce4cc679bd6d4b5747d674667994ee1debb.js" defer></script>
     <script type="application/json" id="R-search-config">{
-      "indexFile": "searchindex.en.min.bb5f8d6da1e91c097149808055905001a79dd356c32c59d33a8bdb5d62094b19.js"
+      "indexFile": "searchindex.en.min.43fff9ec0f7f917529e5832521a14fd68297e8a6c87de06f5e6465c79271c880.js"
     }</script>
     <script src="/js/lunr/lunr.min.75e90b6cec204a54a07060b42ec82f3816430c63ffd689d1e9771f469dc493dd.js" defer></script>
     <script src="/js/lunr/lunr.stemmer.support.min.5ff7b6bd53462911fc1311c09f654085b748338aced249e719c0b16fda0b90fb.js" defer></script>
@@ -262,7 +262,7 @@ The list is generated from the add-on&rsquo;s <code>settings.xml</code> of the l
 <li>Rows in <em>italics</em> are hints Kodi shows inside the settings dialog.</li>
 </ul>
 <p>Some settings are only visible when another one is enabled (for example, memory size only for the Memory storage).</p>
-<p><em>From plugin.video.elementum v0.1.123.</em></p>
+<p><em>From plugin.video.elementum v0.1.124.</em></p>
 <h2>General</h2>
 <table>
 <thead><tr><th>Setting</th><th>ID</th><th>Type</th><th>Default</th><th>Values</th></tr></thead>
@@ -451,6 +451,7 @@ The list is generated from the add-on&rsquo;s <code>settings.xml</code> of the l
 <tr><td>Remove original trackers from torrent</td><td><code>remove_original_trackers</code></td><td>bool</td><td>false</td><td></td></tr>
 <tr><td>Add extra trackers</td><td><code>add_extra_trackers</code></td><td>enum</td><td>Best trackers</td><td>None / All known trackers / Best trackers / Minimum set</td></tr>
 <tr><td>Modify trackers in torrent</td><td><code>modify_trackers_strategy</code></td><td>enum</td><td>At the time of adding</td><td>At the time of adding / Every time</td></tr>
+<tr><td>Validate certificates of HTTPS trackers</td><td><code>validate_https_trackers</code></td><td>bool</td><td>false</td><td></td></tr>
 <tr><td>Enable libtorrent logging</td><td><code>use_libtorrent_logging</code></td><td>bool</td><td>false</td><td></td></tr>
 <tr><td>Libtorrent settings profile</td><td><code>libtorrent_profile</code></td><td>enum</td><td>Default</td><td>Default / Minimal memory / High speed</td></tr>
 <tr><td>Use libtorrent pause/resume trick for added torrents</td><td><code>use_libtorrent_pauseresume</code></td><td>bool</td><td>false</td><td></td></tr>
