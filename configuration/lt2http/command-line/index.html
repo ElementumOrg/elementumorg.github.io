@@ -19,7 +19,7 @@
     <meta property="article:section" content="Configuration">
     <meta itemprop="name" content="Command-line options :: Elementum">
     <meta itemprop="description" content="Running lt2http yourself: options and the JSON config file">
-    <meta itemprop="wordCount" content="992">
+    <meta itemprop="wordCount" content="1004">
     <title>Command-line options :: Elementum</title>
     <link href="/images/favicon.17e21708ef9569adad529152502f51273b612ca56178a45a31665c6ecfbe90ef.png" rel="icon" type="image/png">
     <link href="/css/auto-complete/auto-complete.min.19b8eb7faa53e727a407aa2d781e21185a35cfc9330628acc11df190f919f003.css" rel="stylesheet">
@@ -27,7 +27,7 @@
     <script src="/js/search-lunr.min.9897ffe790e716e8b90e4a9e200dce63c2603e69a9eec9bbdce6a483811ea180.js" defer></script>
     <script src="/js/search.min.4bcf60afa00d9f5c3adf08ff55811ce4cc679bd6d4b5747d674667994ee1debb.js" defer></script>
     <script type="application/json" id="R-search-config">{
-      "indexFile": "searchindex.en.min.d3c583f677aebb7373fff9697d9d0ae459ccba2f88a2892f61a29a1780a126c1.js"
+      "indexFile": "searchindex.en.min.90fdc6a08327fcf1a30b056d59278168fed92d193095711d7bed9cd3cac15a08.js"
     }</script>
     <script src="/js/lunr/lunr.min.75e90b6cec204a54a07060b42ec82f3816430c63ffd689d1e9771f469dc493dd.js" defer></script>
     <script src="/js/lunr/lunr.stemmer.support.min.5ff7b6bd53462911fc1311c09f654085b748338aced249e719c0b16fda0b90fb.js" defer></script>
@@ -271,7 +271,7 @@ Without options it listens on port <code>65225</code> on all interfaces and keep
 The list below is generated from the source of the latest release.
 <strong>In config file</strong> tells whether the option can be set in the JSON file too.</p>
 
-<p><em>From lt2http v0.0.17.</em></p>
+<p><em>From lt2http v0.0.19.</em></p>
 <table>
 <thead><tr><th>Option</th><th>Type</th><th>Default</th><th>Values</th><th>In config file</th><th>Description</th></tr></thead>
 <tbody>
@@ -334,6 +334,7 @@ The list below is generated from the source of the latest release.
 <tr><td><code>--proxy_password</code></td><td>string</td><td></td><td></td><td>yes</td><td>Proxy password</td></tr>
 <tr><td><code>--use_proxy_tracker</code></td><td>bool</td><td>true</td><td>true / false</td><td>yes</td><td>Use proxy for requesting trackers</td></tr>
 <tr><td><code>--use_proxy_download</code></td><td>bool</td><td>true</td><td>true / false</td><td>yes</td><td>Use proxy for downloading data</td></tr>
+<tr><td><code>--validate_https_trackers</code></td><td>bool</td><td>false</td><td>true / false</td><td>yes</td><td>Validate certificates of HTTPS trackers</td></tr>
 <tr><td><code>--use_libtorrent_logging</code></td><td>bool</td><td>false</td><td>true / false</td><td>yes</td><td>Enable full libtorrent logging (log all events)</td></tr>
 </tbody>
 </table>
