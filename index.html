@@ -18,7 +18,7 @@
     <meta property="og:type" content="website">
     <meta itemprop="name" content="Elementum">
     <meta itemprop="description" content="Elementum, the torrent streaming application for Kodi, servers and apps, and the LT2http streaming engine: installation, configuration, integrations, help and release notes.">
-    <meta itemprop="wordCount" content="363">
+    <meta itemprop="wordCount" content="395">
     <title>Elementum</title>
     <link href="/index.xml" rel="alternate" type="application/rss&#43;xml" title="Elementum">
     <link href="/images/favicon.17e21708ef9569adad529152502f51273b612ca56178a45a31665c6ecfbe90ef.png" rel="icon" type="image/png">
@@ -27,7 +27,7 @@
     <script src="/js/search-lunr.min.9897ffe790e716e8b90e4a9e200dce63c2603e69a9eec9bbdce6a483811ea180.js" defer></script>
     <script src="/js/search.min.4bcf60afa00d9f5c3adf08ff55811ce4cc679bd6d4b5747d674667994ee1debb.js" defer></script>
     <script type="application/json" id="R-search-config">{
-      "indexFile": "searchindex.en.min.43fff9ec0f7f917529e5832521a14fd68297e8a6c87de06f5e6465c79271c880.js"
+      "indexFile": "searchindex.en.min.f516316979774912a876605bb674d437fd9bdb13cd709f84cad40d616da56d0d.js"
     }</script>
     <script src="/js/lunr/lunr.min.75e90b6cec204a54a07060b42ec82f3816430c63ffd689d1e9771f469dc493dd.js" defer></script>
     <script src="/js/lunr/lunr.stemmer.support.min.5ff7b6bd53462911fc1311c09f654085b748338aced249e719c0b16fda0b90fb.js" defer></script>
@@ -145,9 +145,11 @@
             <li class="" data-nav-id="/burst/cookie-sync/index.html"><a class="padding" href="/burst/cookie-sync/index.html">Cookie sync</a></li>
             <li class="" data-nav-id="/burst/cloudflare/index.html"><a class="padding" href="/burst/cloudflare/index.html">Cloudflare-protected trackers</a></li></ul></li>
             <li class="" data-nav-id="/integrations/index.html"><label><input type="checkbox"><i class="fa-fw fas fa-chevron-right" aria-hidden="true"></i><span class="a11y-only">Submenu Use Elementum from outside</span></label><a class="padding default-animation" href="/integrations/index.html"><i class='fas fa-fw fa-plug'></i> Use Elementum from outside</a><ul class="collapsible-menu">
-            <li class="" data-nav-id="/integrations/json-api/index.html"><a class="padding" href="/integrations/json-api/index.html">JSON API</a></li>
+            <li class="" data-nav-id="/integrations/web-ui/index.html"><a class="padding" href="/integrations/web-ui/index.html">Web UI</a></li>
+            <li class="" data-nav-id="/integrations/tv-app/index.html"><a class="padding" href="/integrations/tv-app/index.html">TV app</a></li>
             <li class="" data-nav-id="/integrations/servers/index.html"><a class="padding" href="/integrations/servers/index.html">Docker and servers</a></li>
-            <li class="" data-nav-id="/integrations/tv-app/index.html"><a class="padding" href="/integrations/tv-app/index.html">TV app</a></li></ul></li>
+            <li class="" data-nav-id="/integrations/json-api/index.html"><a class="padding" href="/integrations/json-api/index.html">JSON API</a></li>
+            <li class="" data-nav-id="/integrations/jellyfin/index.html"><a class="padding" href="/integrations/jellyfin/index.html">Jellyfin</a></li></ul></li>
             <li class="" data-nav-id="/help/index.html"><label><input type="checkbox"><i class="fa-fw fas fa-chevron-right" aria-hidden="true"></i><span class="a11y-only">Submenu Help &amp; support</span></label><a class="padding default-animation" href="/help/index.html"><i class='fas fa-fw fa-life-ring'></i> Help &amp; support</a><ul class="collapsible-menu">
             <li class="" data-nav-id="/help/faq/index.html"><a class="padding" href="/help/faq/index.html">FAQ</a></li>
             <li class="" data-nav-id="/help/log/index.html"><a class="padding" href="/help/log/index.html">Making a log file</a></li>
@@ -268,8 +270,8 @@
 <h2 id="elementum">Elementum<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard" aria-label="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg" aria-hidden="true"></i></button></span></h2>
 <p>Elementum finds movies and TV shows on torrent sites with its own <a href="/burst/builtin/index.html">built-in search</a> or the <a href="/burst/index.html">Burst</a> add-on,
 starts playing while the torrent downloads, keeps a virtual library in Kodi and syncs your watch history with Trakt, Simkl, MDBList or Scrob.
-It runs as a Kodi add-on, or on its own on a server or in Docker, and other apps — like the <a href="/integrations/tv-app/index.html">TV app</a> for Samsung and LG TVs — use it through its <a href="/integrations/json-api/index.html">JSON API</a>.
-Latest releases: Elementum <strong>v0.1.124</strong> · Burst <strong>v0.0.104</strong> · Context <strong>v0.0.17</strong>.</p>
+It runs as a Kodi add-on, or on its own on a server or in Docker. Use it in Kodi, in a browser with its <a href="/integrations/web-ui/index.html">Web UI</a>, on Samsung and LG TVs with the <a href="/integrations/tv-app/index.html">TV app</a>, or from your own app through its <a href="/integrations/json-api/index.html">JSON API</a>.
+Latest releases: Elementum <strong>v0.1.125</strong> · Burst <strong>v0.0.104</strong> · Context <strong>v0.0.17</strong>.</p>
 <ul class="card-container card-columnize card-columnize-3">
 <li>
   <article class="card card-popout" aria-labelledby="R-card-95b3bcac2e20196119198969d933dc72">
@@ -314,15 +316,43 @@ Latest releases: Elementum <strong>v0.1.124</strong> · Burst <strong>v0.0.104</
   </article>
 </li>
 <li>
-  <article class="card card-popout" aria-labelledby="R-card-1f3f55a5052305f35ba4a250de463df7">
+  <article class="card card-popout" aria-labelledby="R-card-45ba00d910e1aa46ef725f8bb95f8316">
     <div class="card-content">
-      <div class="card-title" id="R-card-1f3f55a5052305f35ba4a250de463df7">
+      <div class="card-title" id="R-card-45ba00d910e1aa46ef725f8bb95f8316">
+        <a href="/integrations/web-ui/index.html">
+        Web UI
+        </a>
+      </div>
+      <div class="card-content-text">
+          Browse, play, manage torrents and settings in a browser.
+      </div>
+    </div>
+  </article>
+</li>
+<li>
+  <article class="card card-popout" aria-labelledby="R-card-8bec619c6cec87479233a7eec85ece69">
+    <div class="card-content">
+      <div class="card-title" id="R-card-8bec619c6cec87479233a7eec85ece69">
+        <a href="/integrations/tv-app/index.html">
+        TV app
+        </a>
+      </div>
+      <div class="card-content-text">
+          Install Elementum on a Samsung or LG TV.
+      </div>
+    </div>
+  </article>
+</li>
+<li>
+  <article class="card card-popout" aria-labelledby="R-card-d84f1ecbd5c7f83ae2180589431cf5a5">
+    <div class="card-content">
+      <div class="card-title" id="R-card-d84f1ecbd5c7f83ae2180589431cf5a5">
         <a href="/integrations/index.html">
         Use from outside
         </a>
       </div>
       <div class="card-content-text">
-          JSON API, Web UI, Docker and servers.
+          Docker and servers, the JSON API and Jellyfin.
       </div>
     </div>
   </article>
@@ -342,15 +372,15 @@ Latest releases: Elementum <strong>v0.1.124</strong> · Burst <strong>v0.0.104</
   </article>
 </li>
 <li>
-  <article class="card card-popout" aria-labelledby="R-card-be1ca2c759257d6b80b0144e158f5807">
+  <article class="card card-popout" aria-labelledby="R-card-ebea9906d047b4007e2e196888176e00">
     <div class="card-content">
-      <div class="card-title" id="R-card-be1ca2c759257d6b80b0144e158f5807">
+      <div class="card-title" id="R-card-ebea9906d047b4007e2e196888176e00">
         <a href="/help/index.html">
         Get help
         </a>
       </div>
       <div class="card-content-text">
-          FAQ, log files and reporting problems.
+          FAQ, sending a log and reporting a problem.
       </div>
     </div>
   </article>
@@ -374,8 +404,8 @@ Latest releases: Elementum <strong>v0.1.124</strong> · Burst <strong>v0.0.104</
 <ol>
 <li>In Kodi, open <em>Settings → Services → Control</em> and enable both <strong>Application control</strong> options (remote control).</li>
 <li>Download the <strong>ElementumOrg repository</strong> zip from <a href="/getting-started/platforms-page/index.html">Downloads</a> and install it with <em>Add-ons → Install from zip file</em>.</li>
-<li>Open <em>Add-ons → Install from repository → ElementumOrg repository</em> and install <strong>Elementum</strong>. It installs <strong>Elementum Burst</strong> for searching,
-or search with Elementum&rsquo;s own <a href="/burst/builtin/index.html">built-in search</a>.</li>
+<li>Open <em>Add-ons → Install from repository → ElementumOrg repository</em> and install <strong>Elementum</strong>.</li>
+<li>Open Elementum and play something: it searches with its own <a href="/burst/builtin/index.html">built-in search</a>.</li>
 </ol>
 <p>More details and screenshots are in <a href="/getting-started/installation/index.html">Installation</a>.</p>
 <h2 id="lt2http">LT2http<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard" aria-label="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg" aria-hidden="true"></i></button></span></h2>
@@ -472,8 +502,8 @@ Latest release: <strong>v0.0.19</strong>.</p>
 </ul>
 
 
-<div role="note" aria-labelledby="R-box-label-848c00aabe5f6ac276499d9f8573d3bb" class="box cstyle callout note">
-  <div id="R-box-label-848c00aabe5f6ac276499d9f8573d3bb" class="box-label">
+<div role="note" aria-labelledby="R-box-label-15081b3d0281fd007809b238db8d5e19" class="box cstyle callout note">
+  <div id="R-box-label-15081b3d0281fd007809b238db8d5e19" class="box-label">
     <i class="fa-fw fas fa-exclamation-circle" aria-hidden="true"></i> 
     Note
   </div>

@@ -18,7 +18,7 @@
     <meta property="og:type" content="website">
     <meta itemprop="name" content="Torrent search :: Elementum">
     <meta itemprop="description" content="The built-in search, the Burst add-on, providers and private trackers">
-    <meta itemprop="wordCount" content="327">
+    <meta itemprop="wordCount" content="364">
     <title>Torrent search :: Elementum</title>
     <link href="/burst/index.xml" rel="alternate" type="application/rss&#43;xml" title="Torrent search :: Elementum">
     <link href="/images/favicon.17e21708ef9569adad529152502f51273b612ca56178a45a31665c6ecfbe90ef.png" rel="icon" type="image/png">
@@ -27,7 +27,7 @@
     <script src="/js/search-lunr.min.9897ffe790e716e8b90e4a9e200dce63c2603e69a9eec9bbdce6a483811ea180.js" defer></script>
     <script src="/js/search.min.4bcf60afa00d9f5c3adf08ff55811ce4cc679bd6d4b5747d674667994ee1debb.js" defer></script>
     <script type="application/json" id="R-search-config">{
-      "indexFile": "searchindex.en.min.43fff9ec0f7f917529e5832521a14fd68297e8a6c87de06f5e6465c79271c880.js"
+      "indexFile": "searchindex.en.min.f516316979774912a876605bb674d437fd9bdb13cd709f84cad40d616da56d0d.js"
     }</script>
     <script src="/js/lunr/lunr.min.75e90b6cec204a54a07060b42ec82f3816430c63ffd689d1e9771f469dc493dd.js" defer></script>
     <script src="/js/lunr/lunr.stemmer.support.min.5ff7b6bd53462911fc1311c09f654085b748338aced249e719c0b16fda0b90fb.js" defer></script>
@@ -145,9 +145,11 @@
             <li class="" data-nav-id="/burst/cookie-sync/index.html"><a class="padding" href="/burst/cookie-sync/index.html">Cookie sync</a></li>
             <li class="" data-nav-id="/burst/cloudflare/index.html"><a class="padding" href="/burst/cloudflare/index.html">Cloudflare-protected trackers</a></li></ul></li>
             <li class="" data-nav-id="/integrations/index.html"><label><input type="checkbox"><i class="fa-fw fas fa-chevron-right" aria-hidden="true"></i><span class="a11y-only">Submenu Use Elementum from outside</span></label><a class="padding default-animation" href="/integrations/index.html"><i class='fas fa-fw fa-plug'></i> Use Elementum from outside</a><ul class="collapsible-menu">
-            <li class="" data-nav-id="/integrations/json-api/index.html"><a class="padding" href="/integrations/json-api/index.html">JSON API</a></li>
+            <li class="" data-nav-id="/integrations/web-ui/index.html"><a class="padding" href="/integrations/web-ui/index.html">Web UI</a></li>
+            <li class="" data-nav-id="/integrations/tv-app/index.html"><a class="padding" href="/integrations/tv-app/index.html">TV app</a></li>
             <li class="" data-nav-id="/integrations/servers/index.html"><a class="padding" href="/integrations/servers/index.html">Docker and servers</a></li>
-            <li class="" data-nav-id="/integrations/tv-app/index.html"><a class="padding" href="/integrations/tv-app/index.html">TV app</a></li></ul></li>
+            <li class="" data-nav-id="/integrations/json-api/index.html"><a class="padding" href="/integrations/json-api/index.html">JSON API</a></li>
+            <li class="" data-nav-id="/integrations/jellyfin/index.html"><a class="padding" href="/integrations/jellyfin/index.html">Jellyfin</a></li></ul></li>
             <li class="" data-nav-id="/help/index.html"><label><input type="checkbox"><i class="fa-fw fas fa-chevron-right" aria-hidden="true"></i><span class="a11y-only">Submenu Help &amp; support</span></label><a class="padding default-animation" href="/help/index.html"><i class='fas fa-fw fa-life-ring'></i> Help &amp; support</a><ul class="collapsible-menu">
             <li class="" data-nav-id="/help/faq/index.html"><a class="padding" href="/help/faq/index.html">FAQ</a></li>
             <li class="" data-nav-id="/help/log/index.html"><a class="padding" href="/help/log/index.html">Making a log file</a></li>
@@ -261,8 +263,8 @@
 <p>When you play a movie or an episode, Elementum searches torrent sites (trackers, called <strong>providers</strong>) for it.
 There are two ways it can search, and both use the same providers:</p>
 <ul>
-<li><strong>The built-in search</strong> (Elementum 0.1.120 and later). Elementum searches the providers itself, with no Kodi and no other add-on.
-It works in every <a href="/getting-started/ways-to-run/index.html">way to run Elementum</a>, including on a server and for the TV app.
+<li><strong>The built-in search</strong>, the default since Elementum 0.1.122. Elementum searches the providers itself, with no Kodi and no other add-on.
+It works in every <a href="/getting-started/ways-to-run/index.html">way to run Elementum</a>, including on a server, in the <a href="/integrations/web-ui/index.html">Web UI</a> and for the TV app.
 See <a href="/burst/builtin/index.html">Built-in search</a>.</li>
 <li><strong>The Burst add-on</strong> (<code>script.elementum.burst</code>), a Kodi add-on that searches for Elementum when Kodi asks it.
 Choose providers in <em>Add-ons → Program add-ons → Elementum Burst → Configure</em>; all its settings are in <a href="/configuration/burst/index.html">Configuration → Burst</a>.
@@ -282,22 +284,24 @@ Private trackers need a login, a passkey, or browser cookies through <a href="/b
   <tbody>
     <tr>
       <td><strong>Automatic</strong> (default)</td>
-      <td>Kodi provider add-ons while Kodi is connected, the built-in search otherwise. Existing setups keep using Burst.</td>
+      <td>The built-in search. Before 0.1.122: Kodi provider add-ons while Kodi is connected, the built-in search otherwise.</td>
     </tr>
     <tr>
       <td><strong>Built-in search</strong></td>
-      <td>Only the built-in search. Elementum then stops installing Burst on its own.</td>
+      <td>The built-in search.</td>
     </tr>
     <tr>
       <td><strong>Provider add-ons</strong></td>
-      <td>Only Kodi provider add-ons, as before 0.1.120.</td>
+      <td>Only Kodi provider add-ons like Burst. Elementum installs Burst if it is missing.</td>
     </tr>
     <tr>
       <td><strong>Both</strong></td>
-      <td>Both; their results are merged.</td>
+      <td>Both; their results are merged. Elementum installs Burst if it is missing.</td>
     </tr>
   </tbody>
 </table>
+<p>If you used Burst before 0.1.122, Elementum offers to import its settings on the first search, see <a href="/burst/builtin/index.html#coming-from-burst">Coming from Burst</a>.
+To keep searching with Burst, choose <em>Provider add-ons</em>.</p>
 <p>During the move from Burst to the built-in search both are kept up to date. When everybody uses the built-in search, Burst will be retired.</p>
 <p>Burst is a fork of Quasar Burst.</p>
 <ul class="card-container card-columnize card-columnize-3">

@@ -18,7 +18,7 @@
     <meta property="og:type" content="website">
     <meta itemprop="name" content="Help &amp; support :: Elementum">
     <meta itemprop="description" content="FAQ, log files and reporting problems">
-    <meta itemprop="wordCount" content="80">
+    <meta itemprop="wordCount" content="98">
     <title>Help &amp; support :: Elementum</title>
     <link href="/help/index.xml" rel="alternate" type="application/rss&#43;xml" title="Help &amp; support :: Elementum">
     <link href="/images/favicon.17e21708ef9569adad529152502f51273b612ca56178a45a31665c6ecfbe90ef.png" rel="icon" type="image/png">
@@ -27,7 +27,7 @@
     <script src="/js/search-lunr.min.9897ffe790e716e8b90e4a9e200dce63c2603e69a9eec9bbdce6a483811ea180.js" defer></script>
     <script src="/js/search.min.4bcf60afa00d9f5c3adf08ff55811ce4cc679bd6d4b5747d674667994ee1debb.js" defer></script>
     <script type="application/json" id="R-search-config">{
-      "indexFile": "searchindex.en.min.43fff9ec0f7f917529e5832521a14fd68297e8a6c87de06f5e6465c79271c880.js"
+      "indexFile": "searchindex.en.min.f516316979774912a876605bb674d437fd9bdb13cd709f84cad40d616da56d0d.js"
     }</script>
     <script src="/js/lunr/lunr.min.75e90b6cec204a54a07060b42ec82f3816430c63ffd689d1e9771f469dc493dd.js" defer></script>
     <script src="/js/lunr/lunr.stemmer.support.min.5ff7b6bd53462911fc1311c09f654085b748338aced249e719c0b16fda0b90fb.js" defer></script>
@@ -145,9 +145,11 @@
             <li class="" data-nav-id="/burst/cookie-sync/index.html"><a class="padding" href="/burst/cookie-sync/index.html">Cookie sync</a></li>
             <li class="" data-nav-id="/burst/cloudflare/index.html"><a class="padding" href="/burst/cloudflare/index.html">Cloudflare-protected trackers</a></li></ul></li>
             <li class="" data-nav-id="/integrations/index.html"><label><input type="checkbox"><i class="fa-fw fas fa-chevron-right" aria-hidden="true"></i><span class="a11y-only">Submenu Use Elementum from outside</span></label><a class="padding default-animation" href="/integrations/index.html"><i class='fas fa-fw fa-plug'></i> Use Elementum from outside</a><ul class="collapsible-menu">
-            <li class="" data-nav-id="/integrations/json-api/index.html"><a class="padding" href="/integrations/json-api/index.html">JSON API</a></li>
+            <li class="" data-nav-id="/integrations/web-ui/index.html"><a class="padding" href="/integrations/web-ui/index.html">Web UI</a></li>
+            <li class="" data-nav-id="/integrations/tv-app/index.html"><a class="padding" href="/integrations/tv-app/index.html">TV app</a></li>
             <li class="" data-nav-id="/integrations/servers/index.html"><a class="padding" href="/integrations/servers/index.html">Docker and servers</a></li>
-            <li class="" data-nav-id="/integrations/tv-app/index.html"><a class="padding" href="/integrations/tv-app/index.html">TV app</a></li></ul></li>
+            <li class="" data-nav-id="/integrations/json-api/index.html"><a class="padding" href="/integrations/json-api/index.html">JSON API</a></li>
+            <li class="" data-nav-id="/integrations/jellyfin/index.html"><a class="padding" href="/integrations/jellyfin/index.html">Jellyfin</a></li></ul></li>
             <li class="active parent " data-nav-id="/help/index.html"><label><input type="checkbox" checked><i class="fa-fw fas fa-chevron-right" aria-hidden="true"></i><span class="a11y-only">Submenu Help &amp; support</span></label><a class="padding default-animation" href="/help/index.html" aria-current="page"><i class='fas fa-fw fa-life-ring'></i> Help &amp; support</a><ul class="collapsible-menu">
             <li class="" data-nav-id="/help/faq/index.html"><a class="padding" href="/help/faq/index.html">FAQ</a></li>
             <li class="" data-nav-id="/help/log/index.html"><a class="padding" href="/help/log/index.html">Making a log file</a></li>
@@ -227,7 +229,7 @@
 <span class="btn cstyle button link noborder notitle interactive"><a aria-label="Edit (CTRL&#43;ALT&#43;w)" href="https://github.com/elgatito/elementum-surge/edit/master/src/content/help/_index.md" rel="external" title="Edit (CTRL&#43;ALT&#43;w)"><i class="fa-fw fas fa-pen" aria-hidden="true"></i></a></span>
             </div>
             <div class="topbar-button topbar-button-prev default-animation" data-content-empty="disable" data-width-s="show" data-width-m="show" data-width-l="show">
-<span class="btn cstyle button link noborder notitle interactive"><a aria-label="TV app (🡐)" href="/integrations/tv-app/index.html" title="TV app (🡐)"><i class="fa-fw fas fa-chevron-left" aria-hidden="true"></i></a></span>
+<span class="btn cstyle button link noborder notitle interactive"><a aria-label="Jellyfin (🡐)" href="/integrations/jellyfin/index.html" title="Jellyfin (🡐)"><i class="fa-fw fas fa-chevron-left" aria-hidden="true"></i></a></span>
             </div>
             <div class="topbar-button topbar-button-next default-animation" data-content-empty="disable" data-width-s="show" data-width-m="show" data-width-l="show">
 <span class="btn cstyle button link noborder notitle interactive"><a aria-label="FAQ (🡒)" href="/help/faq/index.html" title="FAQ (🡒)"><i class="fa-fw fas fa-chevron-right" aria-hidden="true"></i></a></span>
@@ -257,8 +259,8 @@
 <ol>
 <li>Check the <a href="/help/faq/index.html">FAQ</a>, most common problems are answered there.</li>
 <li>Make sure you run the latest version, see <a href="/release-notes/index.html">release notes</a> and <a href="/getting-started/updating/index.html">Updating</a>.</li>
-<li>Reproduce the problem and <a href="/help/log/index.html">collect a log file</a>.</li>
-<li><a href="/help/report-issue/index.html">Report the issue</a> on GitHub with the log attached.</li>
+<li><a href="/help/log/index.html">Make a log file</a>: turn on debug logging, repeat the problem, press <em>Upload</em> and copy the link.</li>
+<li><a href="/help/report-issue/index.html">Report the issue</a> on GitHub, with the link to the log.</li>
 </ol>
 <ul class="card-container card-columnize card-columnize-3">
 <li>
@@ -276,29 +278,29 @@
   </article>
 </li>
 <li>
-  <article class="card card-popout" aria-labelledby="R-card-bde6d8490e1b88c25d65c76276685a75">
+  <article class="card card-popout" aria-labelledby="R-card-38086a6c929cd49f3e210e61896feb15">
     <div class="card-content">
-      <div class="card-title" id="R-card-bde6d8490e1b88c25d65c76276685a75">
+      <div class="card-title" id="R-card-38086a6c929cd49f3e210e61896feb15">
         <a href="/help/log/index.html">
         Making a log file
         </a>
       </div>
       <div class="card-content-text">
-          Collect a log file for a bug report
+          Collect a log file for a bug report, step by step
       </div>
     </div>
   </article>
 </li>
 <li>
-  <article class="card card-popout" aria-labelledby="R-card-690e72e5c1522e65f5ebee993915b7ce">
+  <article class="card card-popout" aria-labelledby="R-card-273d847869630af477c109fbb7098f62">
     <div class="card-content">
-      <div class="card-title" id="R-card-690e72e5c1522e65f5ebee993915b7ce">
+      <div class="card-title" id="R-card-273d847869630af477c109fbb7098f62">
         <a href="/help/report-issue/index.html">
         Report an issue
         </a>
       </div>
       <div class="card-content-text">
-          Where and how to report a bug
+          Where and how to report a bug, and what to write
       </div>
     </div>
   </article>

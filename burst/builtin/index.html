@@ -19,7 +19,7 @@
     <meta property="article:section" content="Torrent search">
     <meta itemprop="name" content="Built-in search :: Elementum">
     <meta itemprop="description" content="Elementum&#39;s own torrent search: providers, logins, filters, your own providers">
-    <meta itemprop="wordCount" content="1293">
+    <meta itemprop="wordCount" content="1301">
     <title>Built-in search :: Elementum</title>
     <link href="/images/favicon.17e21708ef9569adad529152502f51273b612ca56178a45a31665c6ecfbe90ef.png" rel="icon" type="image/png">
     <link href="/css/auto-complete/auto-complete.min.19b8eb7faa53e727a407aa2d781e21185a35cfc9330628acc11df190f919f003.css" rel="stylesheet">
@@ -27,7 +27,7 @@
     <script src="/js/search-lunr.min.9897ffe790e716e8b90e4a9e200dce63c2603e69a9eec9bbdce6a483811ea180.js" defer></script>
     <script src="/js/search.min.4bcf60afa00d9f5c3adf08ff55811ce4cc679bd6d4b5747d674667994ee1debb.js" defer></script>
     <script type="application/json" id="R-search-config">{
-      "indexFile": "searchindex.en.min.43fff9ec0f7f917529e5832521a14fd68297e8a6c87de06f5e6465c79271c880.js"
+      "indexFile": "searchindex.en.min.f516316979774912a876605bb674d437fd9bdb13cd709f84cad40d616da56d0d.js"
     }</script>
     <script src="/js/lunr/lunr.min.75e90b6cec204a54a07060b42ec82f3816430c63ffd689d1e9771f469dc493dd.js" defer></script>
     <script src="/js/lunr/lunr.stemmer.support.min.5ff7b6bd53462911fc1311c09f654085b748338aced249e719c0b16fda0b90fb.js" defer></script>
@@ -145,9 +145,11 @@
             <li class="" data-nav-id="/burst/cookie-sync/index.html"><a class="padding" href="/burst/cookie-sync/index.html">Cookie sync</a></li>
             <li class="" data-nav-id="/burst/cloudflare/index.html"><a class="padding" href="/burst/cloudflare/index.html">Cloudflare-protected trackers</a></li></ul></li>
             <li class="" data-nav-id="/integrations/index.html"><label><input type="checkbox"><i class="fa-fw fas fa-chevron-right" aria-hidden="true"></i><span class="a11y-only">Submenu Use Elementum from outside</span></label><a class="padding default-animation" href="/integrations/index.html"><i class='fas fa-fw fa-plug'></i> Use Elementum from outside</a><ul class="collapsible-menu">
-            <li class="" data-nav-id="/integrations/json-api/index.html"><a class="padding" href="/integrations/json-api/index.html">JSON API</a></li>
+            <li class="" data-nav-id="/integrations/web-ui/index.html"><a class="padding" href="/integrations/web-ui/index.html">Web UI</a></li>
+            <li class="" data-nav-id="/integrations/tv-app/index.html"><a class="padding" href="/integrations/tv-app/index.html">TV app</a></li>
             <li class="" data-nav-id="/integrations/servers/index.html"><a class="padding" href="/integrations/servers/index.html">Docker and servers</a></li>
-            <li class="" data-nav-id="/integrations/tv-app/index.html"><a class="padding" href="/integrations/tv-app/index.html">TV app</a></li></ul></li>
+            <li class="" data-nav-id="/integrations/json-api/index.html"><a class="padding" href="/integrations/json-api/index.html">JSON API</a></li>
+            <li class="" data-nav-id="/integrations/jellyfin/index.html"><a class="padding" href="/integrations/jellyfin/index.html">Jellyfin</a></li></ul></li>
             <li class="" data-nav-id="/help/index.html"><label><input type="checkbox"><i class="fa-fw fas fa-chevron-right" aria-hidden="true"></i><span class="a11y-only">Submenu Help &amp; support</span></label><a class="padding default-animation" href="/help/index.html"><i class='fas fa-fw fa-life-ring'></i> Help &amp; support</a><ul class="collapsible-menu">
             <li class="" data-nav-id="/help/faq/index.html"><a class="padding" href="/help/faq/index.html">FAQ</a></li>
             <li class="" data-nav-id="/help/log/index.html"><a class="padding" href="/help/log/index.html">Making a log file</a></li>
@@ -214,7 +216,7 @@
                 <div class="topbar-content-wrapper" tabindex="-1">
 <nav class="TableOfContents" aria-label="Table of Contents">
   <ul>
-    <li><a href="#settings-in-kodi">Settings in Kodi</a>
+    <li><a href="#settings">Settings</a>
       <ul>
         <li><a href="#coming-from-burst">Coming from Burst</a></li>
         <li><a href="#filters">Filters</a></li>
@@ -275,10 +277,13 @@
 <h1 id="built-in-search">Built-in search</h1>
 
 <p>Since 0.1.120 Elementum can search torrent sites itself, with the providers of Burst, without Kodi and without the Burst add-on.
-It is what Elementum uses when it runs on its own or for the <a href="/integrations/tv-app/index.html">TV app</a>, and in Kodi when you choose it in
-<em>Elementum → Configure → Providers → Search torrents with</em> (see <a href="/burst/index.html#which-search-is-used">Which search is used</a>).</p>
-<h2 id="settings-in-kodi">Settings in Kodi<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard" aria-label="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg" aria-hidden="true"></i></button></span></h2>
-<p>Open Elementum&rsquo;s main menu and choose <strong>Built-in search settings</strong>. Every line shows its current state under it:</p>
+Since 0.1.122 it is the default everywhere, also in Kodi. Change it in <em>Elementum → Configure → Providers → Search torrents with</em> (see <a href="/burst/index.html#which-search-is-used">Which search is used</a>).</p>
+<h2 id="settings">Settings<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard" aria-label="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg" aria-hidden="true"></i></button></span></h2>
+<ul>
+<li>In Kodi, open Elementum&rsquo;s main menu and choose <strong>Built-in search settings</strong>.</li>
+<li>In the <a href="/integrations/web-ui/index.html">Web UI</a> and the <a href="/integrations/tv-app/index.html">TV app</a>, open <em>Settings → Built-in search settings</em>.</li>
+</ul>
+<p>They are the same settings. In Kodi every line shows its current state under it:</p>
 <table>
   <thead>
     <tr>
@@ -314,7 +319,7 @@ It is what Elementum uses when it runs on its own or for the <a href="/integrati
   </tbody>
 </table>
 <h3 id="coming-from-burst">Coming from Burst<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard" aria-label="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg" aria-hidden="true"></i></button></span></h3>
-<p>On the first search from Kodi, or when you open the settings, Elementum offers to import the settings of the Burst add-on:
+<p>On the first search, or when you open the settings, Elementum offers to import the settings of the Burst add-on:
 enabled providers, logins, mirrors, filters and cookie sync. It asks once. You can import again any time from the menu:
 what Burst has replaces the same settings, everything else you set in Elementum stays.</p>
 <p>Burst keeps its own settings, and keeps working when <em>Search torrents with</em> uses provider add-ons.</p>

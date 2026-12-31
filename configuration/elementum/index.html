@@ -18,7 +18,7 @@
     <meta property="og:type" content="website">
     <meta itemprop="name" content="Elementum">
     <meta itemprop="description" content="Kodi add-on settings, the settings file and command-line options">
-    <meta itemprop="wordCount" content="186">
+    <meta itemprop="wordCount" content="215">
     <title>Elementum</title>
     <link href="/configuration/elementum/index.xml" rel="alternate" type="application/rss&#43;xml" title="Elementum">
     <link href="/images/favicon.17e21708ef9569adad529152502f51273b612ca56178a45a31665c6ecfbe90ef.png" rel="icon" type="image/png">
@@ -27,7 +27,7 @@
     <script src="/js/search-lunr.min.9897ffe790e716e8b90e4a9e200dce63c2603e69a9eec9bbdce6a483811ea180.js" defer></script>
     <script src="/js/search.min.4bcf60afa00d9f5c3adf08ff55811ce4cc679bd6d4b5747d674667994ee1debb.js" defer></script>
     <script type="application/json" id="R-search-config">{
-      "indexFile": "searchindex.en.min.43fff9ec0f7f917529e5832521a14fd68297e8a6c87de06f5e6465c79271c880.js"
+      "indexFile": "searchindex.en.min.f516316979774912a876605bb674d437fd9bdb13cd709f84cad40d616da56d0d.js"
     }</script>
     <script src="/js/lunr/lunr.min.75e90b6cec204a54a07060b42ec82f3816430c63ffd689d1e9771f469dc493dd.js" defer></script>
     <script src="/js/lunr/lunr.stemmer.support.min.5ff7b6bd53462911fc1311c09f654085b748338aced249e719c0b16fda0b90fb.js" defer></script>
@@ -145,9 +145,11 @@
             <li class="" data-nav-id="/burst/cookie-sync/index.html"><a class="padding" href="/burst/cookie-sync/index.html">Cookie sync</a></li>
             <li class="" data-nav-id="/burst/cloudflare/index.html"><a class="padding" href="/burst/cloudflare/index.html">Cloudflare-protected trackers</a></li></ul></li>
             <li class="" data-nav-id="/integrations/index.html"><label><input type="checkbox"><i class="fa-fw fas fa-chevron-right" aria-hidden="true"></i><span class="a11y-only">Submenu Use Elementum from outside</span></label><a class="padding default-animation" href="/integrations/index.html"><i class='fas fa-fw fa-plug'></i> Use Elementum from outside</a><ul class="collapsible-menu">
-            <li class="" data-nav-id="/integrations/json-api/index.html"><a class="padding" href="/integrations/json-api/index.html">JSON API</a></li>
+            <li class="" data-nav-id="/integrations/web-ui/index.html"><a class="padding" href="/integrations/web-ui/index.html">Web UI</a></li>
+            <li class="" data-nav-id="/integrations/tv-app/index.html"><a class="padding" href="/integrations/tv-app/index.html">TV app</a></li>
             <li class="" data-nav-id="/integrations/servers/index.html"><a class="padding" href="/integrations/servers/index.html">Docker and servers</a></li>
-            <li class="" data-nav-id="/integrations/tv-app/index.html"><a class="padding" href="/integrations/tv-app/index.html">TV app</a></li></ul></li>
+            <li class="" data-nav-id="/integrations/json-api/index.html"><a class="padding" href="/integrations/json-api/index.html">JSON API</a></li>
+            <li class="" data-nav-id="/integrations/jellyfin/index.html"><a class="padding" href="/integrations/jellyfin/index.html">Jellyfin</a></li></ul></li>
             <li class="" data-nav-id="/help/index.html"><label><input type="checkbox"><i class="fa-fw fas fa-chevron-right" aria-hidden="true"></i><span class="a11y-only">Submenu Help &amp; support</span></label><a class="padding default-animation" href="/help/index.html"><i class='fas fa-fw fa-life-ring'></i> Help &amp; support</a><ul class="collapsible-menu">
             <li class="" data-nav-id="/help/faq/index.html"><a class="padding" href="/help/faq/index.html">FAQ</a></li>
             <li class="" data-nav-id="/help/log/index.html"><a class="padding" href="/help/log/index.html">Making a log file</a></li>
@@ -272,6 +274,8 @@ Trakt/Simkl/MDBList/Scrob sync, and serves the <a href="/integrations/json-api/i
 Since 0.1.120 the add-on also writes them to a settings file and starts the binary with it; older versions let the binary read them from Kodi.</li>
 <li><strong>From a settings file</strong>, when you run the binary yourself with <code>-configPath</code>. See <a href="/configuration/elementum/command-line/index.html#settings-file">Settings file</a>.</li>
 </ol>
+<p>The <a href="/integrations/web-ui/index.html#settings">Web UI</a> and the <a href="/integrations/tv-app/index.html">TV app</a> change these settings too, in <em>Settings → Elementum settings</em>.
+They save them where Elementum reads them: in Kodi or in the file.</p>
 <p>Command-line flags are not settings: they control where Elementum listens, which paths it uses, its login, and how it finds Kodi.
 Everything else (storage, BitTorrent, library, tracking, providers, &hellip;) is a setting.
 The built-in search keeps its own settings, see <a href="/burst/builtin/index.html">Built-in search</a>.</p>

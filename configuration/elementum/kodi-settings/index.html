@@ -19,7 +19,7 @@
     <meta property="article:section" content="Configuration">
     <meta itemprop="name" content="Kodi add-on settings :: Elementum">
     <meta itemprop="description" content="Every setting in Add-ons → Elementum → Configure">
-    <meta itemprop="wordCount" content="3038">
+    <meta itemprop="wordCount" content="3053">
     <title>Kodi add-on settings :: Elementum</title>
     <link href="/images/favicon.17e21708ef9569adad529152502f51273b612ca56178a45a31665c6ecfbe90ef.png" rel="icon" type="image/png">
     <link href="/css/auto-complete/auto-complete.min.19b8eb7faa53e727a407aa2d781e21185a35cfc9330628acc11df190f919f003.css" rel="stylesheet">
@@ -27,7 +27,7 @@
     <script src="/js/search-lunr.min.9897ffe790e716e8b90e4a9e200dce63c2603e69a9eec9bbdce6a483811ea180.js" defer></script>
     <script src="/js/search.min.4bcf60afa00d9f5c3adf08ff55811ce4cc679bd6d4b5747d674667994ee1debb.js" defer></script>
     <script type="application/json" id="R-search-config">{
-      "indexFile": "searchindex.en.min.43fff9ec0f7f917529e5832521a14fd68297e8a6c87de06f5e6465c79271c880.js"
+      "indexFile": "searchindex.en.min.f516316979774912a876605bb674d437fd9bdb13cd709f84cad40d616da56d0d.js"
     }</script>
     <script src="/js/lunr/lunr.min.75e90b6cec204a54a07060b42ec82f3816430c63ffd689d1e9771f469dc493dd.js" defer></script>
     <script src="/js/lunr/lunr.stemmer.support.min.5ff7b6bd53462911fc1311c09f654085b748338aced249e719c0b16fda0b90fb.js" defer></script>
@@ -145,9 +145,11 @@
             <li class="" data-nav-id="/burst/cookie-sync/index.html"><a class="padding" href="/burst/cookie-sync/index.html">Cookie sync</a></li>
             <li class="" data-nav-id="/burst/cloudflare/index.html"><a class="padding" href="/burst/cloudflare/index.html">Cloudflare-protected trackers</a></li></ul></li>
             <li class="" data-nav-id="/integrations/index.html"><label><input type="checkbox"><i class="fa-fw fas fa-chevron-right" aria-hidden="true"></i><span class="a11y-only">Submenu Use Elementum from outside</span></label><a class="padding default-animation" href="/integrations/index.html"><i class='fas fa-fw fa-plug'></i> Use Elementum from outside</a><ul class="collapsible-menu">
-            <li class="" data-nav-id="/integrations/json-api/index.html"><a class="padding" href="/integrations/json-api/index.html">JSON API</a></li>
+            <li class="" data-nav-id="/integrations/web-ui/index.html"><a class="padding" href="/integrations/web-ui/index.html">Web UI</a></li>
+            <li class="" data-nav-id="/integrations/tv-app/index.html"><a class="padding" href="/integrations/tv-app/index.html">TV app</a></li>
             <li class="" data-nav-id="/integrations/servers/index.html"><a class="padding" href="/integrations/servers/index.html">Docker and servers</a></li>
-            <li class="" data-nav-id="/integrations/tv-app/index.html"><a class="padding" href="/integrations/tv-app/index.html">TV app</a></li></ul></li>
+            <li class="" data-nav-id="/integrations/json-api/index.html"><a class="padding" href="/integrations/json-api/index.html">JSON API</a></li>
+            <li class="" data-nav-id="/integrations/jellyfin/index.html"><a class="padding" href="/integrations/jellyfin/index.html">Jellyfin</a></li></ul></li>
             <li class="" data-nav-id="/help/index.html"><label><input type="checkbox"><i class="fa-fw fas fa-chevron-right" aria-hidden="true"></i><span class="a11y-only">Submenu Help &amp; support</span></label><a class="padding default-animation" href="/help/index.html"><i class='fas fa-fw fa-life-ring'></i> Help &amp; support</a><ul class="collapsible-menu">
             <li class="" data-nav-id="/help/faq/index.html"><a class="padding" href="/help/faq/index.html">FAQ</a></li>
             <li class="" data-nav-id="/help/log/index.html"><a class="padding" href="/help/log/index.html">Making a log file</a></li>
@@ -257,12 +259,12 @@
 The list is generated from the add-on&rsquo;s <code>settings.xml</code> of the latest release, so it is always in sync with the add-on.</p>
 <ul>
 <li><strong>Setting</strong> is the name shown in Kodi (English).</li>
-<li><strong>ID</strong> is the key used in <code>settings.xml</code>, in <a href="/configuration/elementum/command-line/index.html#config-file">exported config files</a> and in Kodi&rsquo;s <code>userdata/addon_data/plugin.video.elementum/settings.xml</code>.</li>
+<li><strong>ID</strong> is the key used in <code>settings.xml</code>, in <a href="/configuration/elementum/command-line/index.html#settings-file">exported config files</a> and in Kodi&rsquo;s <code>userdata/addon_data/plugin.video.elementum/settings.xml</code>.</li>
 <li><strong>Default</strong> and <strong>Values</strong> show the default and the allowed values (for sliders, the range).</li>
 <li>Rows in <em>italics</em> are hints Kodi shows inside the settings dialog.</li>
 </ul>
 <p>Some settings are only visible when another one is enabled (for example, memory size only for the Memory storage).</p>
-<p><em>From plugin.video.elementum v0.1.124.</em></p>
+<p><em>From plugin.video.elementum v0.1.125.</em></p>
 <h2>General</h2>
 <table>
 <thead><tr><th>Setting</th><th>ID</th><th>Type</th><th>Default</th><th>Values</th></tr></thead>
@@ -319,7 +321,7 @@ The list is generated from the add-on&rsquo;s <code>settings.xml</code> of the l
 <tr><td>Movies</td><td><code>completed_movies_path</code></td><td>folder</td><td></td><td></td></tr>
 <tr><td>TV Shows</td><td><code>completed_shows_path</code></td><td>folder</td><td></td><td></td></tr>
 <tr><td>Rename moved files to Kodi naming (Title (Year), Show S01E01)</td><td><code>completed_rename</code></td><td>bool</td><td>false</td><td></td></tr>
-<tr><td colspan="5"><em>Files will only be moved after seeding is finished (see - BitTorrent settings), and will wait if currently playing</em></td></tr>
+<tr><td colspan="5"><em>Finished files are moved right away and seeding continues from the new folder. Waits while the files are being played</em></td></tr>
 <tr><td>Do not ask questions before playback</td><td><code>silent_stream_start</code></td><td>bool</td><td>false</td><td></td></tr>
 <tr><td>Automatically answer Yes after timeout</td><td><code>autoyes_enabled</code></td><td>bool</td><td>true</td><td></td></tr>
 <tr><td>Timeout, seconds</td><td><code>autoyes_timeout</code></td><td>slider</td><td>5</td><td>1 – 120</td></tr>
@@ -664,7 +666,9 @@ The list is generated from the add-on&rsquo;s <code>settings.xml</code> of the l
 <tr><td>Compact cache database</td><td><code>action_cmd_cache_compact_cache</code></td><td>action</td><td></td><td></td></tr>
 <tr><th colspan="5">Logging</th></tr>
 <tr><td>Upload /debug/bundle (with kodi.log) to pastebin</td><td><code>action_cmd_paste_bundle</code></td><td>action</td><td></td><td></td></tr>
+<tr><td>Upload /debug/elementum (with elementum.log) to pastebin</td><td><code>action_cmd_paste_elementum</code></td><td>action</td><td></td><td></td></tr>
 <tr><td>Upload /debug/all (no kodi.log) to pastebin</td><td><code>action_cmd_paste_all</code></td><td>action</td><td></td><td></td></tr>
+<tr><td>Log files path</td><td><code>logs_path</code></td><td>folder</td><td>special://temp/elementum_logs/</td><td></td></tr>
 <tr><td>Log level</td><td><code>log_level</code></td><td>enum</td><td>Info</td><td>None / Error / Info / Debug</td></tr>
 <tr><th colspan="5">TheMovieDB</th></tr>
 <tr><td>API key</td><td><code>tmdb_api_key</code></td><td>text</td><td></td><td></td></tr>

@@ -5,21 +5,21 @@
     <meta name="viewport" content="height=device-height, width=device-width, initial-scale=1.0, minimum-scale=1.0">
     <meta name="generator" content="Hugo 0.169.0">
     <meta name="generator" content="Relearn 9.4.0">
-    <meta name="description" content="Collect a log file for a bug report">
+    <meta name="description" content="Collect a log file for a bug report, step by step">
     <meta name="author" content="">
     <meta name="twitter:card" content="summary">
     <meta name="twitter:title" content="Making a log file :: Elementum">
-    <meta name="twitter:description" content="Collect a log file for a bug report">
+    <meta name="twitter:description" content="Collect a log file for a bug report, step by step">
     <meta property="og:url" content="/help/log/index.html">
     <meta property="og:site_name" content="Elementum">
     <meta property="og:title" content="Making a log file :: Elementum">
-    <meta property="og:description" content="Collect a log file for a bug report">
+    <meta property="og:description" content="Collect a log file for a bug report, step by step">
     <meta property="og:locale" content="en_us">
     <meta property="og:type" content="article">
     <meta property="article:section" content="Help &amp; support">
     <meta itemprop="name" content="Making a log file :: Elementum">
-    <meta itemprop="description" content="Collect a log file for a bug report">
-    <meta itemprop="wordCount" content="400">
+    <meta itemprop="description" content="Collect a log file for a bug report, step by step">
+    <meta itemprop="wordCount" content="929">
     <title>Making a log file :: Elementum</title>
     <link href="/images/favicon.17e21708ef9569adad529152502f51273b612ca56178a45a31665c6ecfbe90ef.png" rel="icon" type="image/png">
     <link href="/css/auto-complete/auto-complete.min.19b8eb7faa53e727a407aa2d781e21185a35cfc9330628acc11df190f919f003.css" rel="stylesheet">
@@ -27,7 +27,7 @@
     <script src="/js/search-lunr.min.9897ffe790e716e8b90e4a9e200dce63c2603e69a9eec9bbdce6a483811ea180.js" defer></script>
     <script src="/js/search.min.4bcf60afa00d9f5c3adf08ff55811ce4cc679bd6d4b5747d674667994ee1debb.js" defer></script>
     <script type="application/json" id="R-search-config">{
-      "indexFile": "searchindex.en.min.43fff9ec0f7f917529e5832521a14fd68297e8a6c87de06f5e6465c79271c880.js"
+      "indexFile": "searchindex.en.min.f516316979774912a876605bb674d437fd9bdb13cd709f84cad40d616da56d0d.js"
     }</script>
     <script src="/js/lunr/lunr.min.75e90b6cec204a54a07060b42ec82f3816430c63ffd689d1e9771f469dc493dd.js" defer></script>
     <script src="/js/lunr/lunr.stemmer.support.min.5ff7b6bd53462911fc1311c09f654085b748338aced249e719c0b16fda0b90fb.js" defer></script>
@@ -145,9 +145,11 @@
             <li class="" data-nav-id="/burst/cookie-sync/index.html"><a class="padding" href="/burst/cookie-sync/index.html">Cookie sync</a></li>
             <li class="" data-nav-id="/burst/cloudflare/index.html"><a class="padding" href="/burst/cloudflare/index.html">Cloudflare-protected trackers</a></li></ul></li>
             <li class="" data-nav-id="/integrations/index.html"><label><input type="checkbox"><i class="fa-fw fas fa-chevron-right" aria-hidden="true"></i><span class="a11y-only">Submenu Use Elementum from outside</span></label><a class="padding default-animation" href="/integrations/index.html"><i class='fas fa-fw fa-plug'></i> Use Elementum from outside</a><ul class="collapsible-menu">
-            <li class="" data-nav-id="/integrations/json-api/index.html"><a class="padding" href="/integrations/json-api/index.html">JSON API</a></li>
+            <li class="" data-nav-id="/integrations/web-ui/index.html"><a class="padding" href="/integrations/web-ui/index.html">Web UI</a></li>
+            <li class="" data-nav-id="/integrations/tv-app/index.html"><a class="padding" href="/integrations/tv-app/index.html">TV app</a></li>
             <li class="" data-nav-id="/integrations/servers/index.html"><a class="padding" href="/integrations/servers/index.html">Docker and servers</a></li>
-            <li class="" data-nav-id="/integrations/tv-app/index.html"><a class="padding" href="/integrations/tv-app/index.html">TV app</a></li></ul></li>
+            <li class="" data-nav-id="/integrations/json-api/index.html"><a class="padding" href="/integrations/json-api/index.html">JSON API</a></li>
+            <li class="" data-nav-id="/integrations/jellyfin/index.html"><a class="padding" href="/integrations/jellyfin/index.html">Jellyfin</a></li></ul></li>
             <li class="parent " data-nav-id="/help/index.html"><label><input type="checkbox" checked><i class="fa-fw fas fa-chevron-right" aria-hidden="true"></i><span class="a11y-only">Submenu Help &amp; support</span></label><a class="padding default-animation" href="/help/index.html"><i class='fas fa-fw fa-life-ring'></i> Help &amp; support</a><ul class="collapsible-menu">
             <li class="" data-nav-id="/help/faq/index.html"><a class="padding" href="/help/faq/index.html">FAQ</a></li>
             <li class="active " data-nav-id="/help/log/index.html"><a class="padding" href="/help/log/index.html" aria-current="page">Making a log file</a></li>
@@ -214,15 +216,25 @@
                 <div class="topbar-content-wrapper" tabindex="-1">
 <nav class="TableOfContents" aria-label="Table of Contents">
   <ul>
-    <li><a href="#about">About</a></li>
-    <li><a href="#preparation">Preparation</a></li>
-    <li><a href="#debug-pages">Debug pages</a></li>
-    <li><a href="#two-ways-to-get-a-log-file">Two ways to get a log file</a>
+    <li><a href="#which-log">Which log</a></li>
+    <li><a href="#1-turn-on-debug-logging">1. Turn on debug logging</a>
       <ul>
-        <li><a href="#the-easy-way">The easy way</a></li>
-        <li><a href="#the-manual-way">The manual way</a></li>
+        <li><a href="#in-elementum">In Elementum</a></li>
+        <li><a href="#in-kodi">In Kodi</a></li>
       </ul>
     </li>
+    <li><a href="#2-repeat-the-problem">2. Repeat the problem</a></li>
+    <li><a href="#3-get-the-log">3. Get the log</a>
+      <ul>
+        <li><a href="#upload-it-from-the-web-ui">Upload it from the Web UI</a></li>
+        <li><a href="#upload-it-from-kodi">Upload it from Kodi</a></li>
+        <li><a href="#upload-it-from-the-tv-app">Upload it from the TV app</a></li>
+        <li><a href="#take-the-file-yourself">Take the file yourself</a></li>
+      </ul>
+    </li>
+    <li><a href="#before-you-share-it">Before you share it</a></li>
+    <li><a href="#where-elementums-log-is">Where Elementum&rsquo;s log is</a></li>
+    <li><a href="#debug-pages">Debug pages</a></li>
   </ul>
 </nav>
                 </div>
@@ -266,13 +278,62 @@
 
 <h1 id="making-a-log-file">Making a log file</h1>
 
-<h2 id="about">About<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard" aria-label="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg" aria-hidden="true"></i></button></span></h2>
-<p>Kodi writes its log to the <em>kodi.log</em> file in its temporary directory.
-The location of that directory depends on the platform, and can differ even on the same platform.
-See <a href="https://kodi.wiki/view/Log_file/Advanced#Location" rel="external">where to find it</a>.</p>
-<h2 id="preparation">Preparation<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard" aria-label="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg" aria-hidden="true"></i></button></span></h2>
-<p>By default, the log contains only errors and a few notable events. To find the cause of an issue, we need the full log,
-so enable debug logging in Kodi and in Elementum:</p>
+<p>A log shows what Elementum did when the problem happened. Without it, most problems can&rsquo;t be found.</p>
+<p><strong>In short:</strong></p>
+<ol>
+<li>Set <em>Log level</em> to <em>Debug</em> in Elementum&rsquo;s settings.</li>
+<li>Repeat the problem.</li>
+<li>Upload the log right away, with a button in Elementum. You get a link.</li>
+<li>Add the link to your <a href="/help/report-issue/index.html">issue</a>.</li>
+</ol>
+<h2 id="which-log">Which log<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard" aria-label="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg" aria-hidden="true"></i></button></span></h2>
+<p>There are two logs. Elementum can upload both:</p>
+<table>
+  <thead>
+    <tr>
+      <th>Log</th>
+      <th>What is in it</th>
+      <th>Send it when</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Kodi&rsquo;s</strong>, <em>kodi.log</em></td>
+      <td>Kodi, all its add-ons, and Elementum when it runs as a Kodi add-on.</td>
+      <td>You use Elementum <strong>in Kodi</strong>. It is the most complete one. Always send it when Kodi crashes or freezes, or when the problem is in Burst.</td>
+    </tr>
+    <tr>
+      <td><strong>Elementum&rsquo;s own</strong>, <em>elementum.log</em></td>
+      <td>Only Elementum.</td>
+      <td>You use Elementum <strong>without Kodi</strong>: on a server, in Docker, with the Web UI or the TV app.</td>
+    </tr>
+  </tbody>
+</table>
+<p>If Elementum runs on one machine and Kodi on another (client mode), send both.</p>
+
+
+<div role="note" aria-labelledby="R-box-label-4190c0c91c52eea03974bc9a23a2c55d" class="box cstyle callout note">
+  <div id="R-box-label-4190c0c91c52eea03974bc9a23a2c55d" class="box-label">
+    <i class="fa-fw fas fa-exclamation-circle" aria-hidden="true"></i> 
+    Note
+  </div>
+  <div class="box-content">
+<p>Elementum writes its own log in every setup, and lets you choose the log to upload, since <strong>0.1.125</strong>.
+Older versions have it only with the <code>-logPath</code> option (the Docker image sets it), and upload it together with Kodi&rsquo;s.</p>
+  </div>
+</div>
+<h2 id="1-turn-on-debug-logging">1. Turn on debug logging<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard" aria-label="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg" aria-hidden="true"></i></button></span></h2>
+<h3 id="in-elementum">In Elementum<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard" aria-label="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg" aria-hidden="true"></i></button></span></h3>
+<p>Always do this. The change works at once, without a restart.</p>
+<ul>
+<li><strong>In Kodi:</strong> <em>Elementum → Configure → Advanced</em>, section <em>Logging</em>: set <em>Log level</em> to <em>Debug</em>.
+<img src="/screenshots/log7.png" alt="Log level and upload buttons in Elementum&rsquo;s settings">
+</li>
+<li><strong>In the <a href="/integrations/web-ui/index.html">Web UI</a> or the <a href="/integrations/tv-app/index.html">TV app</a>:</strong> <em>Settings → Elementum settings → Advanced</em>, the same setting.</li>
+<li><strong>In a <a href="/configuration/elementum/command-line/index.html#settings-file">settings file</a>:</strong> <code>&quot;log_level&quot;: 3</code>.</li>
+</ul>
+<h3 id="in-kodi">In Kodi<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard" aria-label="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg" aria-hidden="true"></i></button></span></h3>
+<p>Do this too when you send Kodi&rsquo;s log:</p>
 <ul>
 <li>Open Kodi <em>System</em> settings.
 <img src="/screenshots/log4.png" alt="Kodi System settings">
@@ -283,8 +344,9 @@ so enable debug logging in Kodi and in Elementum:</p>
 <li>Enable debug logging.
 <img src="/screenshots/log5.png" alt="Enable debug logging">
 </li>
-<li>That&rsquo;s it for Kodi! Debug logging also shows CPU usage and other information on screen.
-To hide it, create an <em>advancedsettings.xml</em> file in <a href="https://kodi.wiki/view/Userdata" rel="external">Kodi&rsquo;s userdata folder</a> with this content:
+</ul>
+<p>Kodi then shows CPU usage and other information on screen. To hide it, create an <em>advancedsettings.xml</em> file in
+<a href="https://kodi.wiki/view/Userdata" rel="external">Kodi&rsquo;s userdata folder</a> with this content, and restart Kodi:</p>
 <div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-xml" data-lang="xml"><span style="display:flex;"><span><span style="color:#75715e">&lt;?xml version=&#34;1.0&#34; ?&gt;</span>
 </span></span><span style="display:flex;"><span><span style="color:#f92672">&lt;advancedsettings&gt;</span>
 </span></span><span style="display:flex;"><span>    <span style="color:#f92672">&lt;loglevel&gt;</span>2<span style="color:#f92672">&lt;/loglevel&gt;</span>
@@ -293,43 +355,126 @@ To hide it, create an <em>advancedsettings.xml</em> file in <a href="https://kod
 </span></span><span style="display:flex;"><span>        <span style="color:#f92672">&lt;showloginfo&gt;</span>false<span style="color:#f92672">&lt;/showloginfo&gt;</span>
 </span></span><span style="display:flex;"><span>    <span style="color:#f92672">&lt;/debug&gt;</span>
 </span></span><span style="display:flex;"><span><span style="color:#f92672">&lt;/advancedsettings&gt;</span></span></span></code></pre></div>
-It enables debug logging and hides the on-screen information.</li>
-<li>In Elementum: open the add-on settings, go to the <em>Advanced</em> tab and set <em>Log level</em> to <em>Debug</em>.
-<img src="/screenshots/log7.png" alt="Enable debug logging in Elementum">
-</li>
+<h2 id="2-repeat-the-problem">2. Repeat the problem<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard" aria-label="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg" aria-hidden="true"></i></button></span></h2>
+<p>Do what caused the problem, and note the time. Then get the log <strong>right away</strong>:</p>
+<ul>
+<li>Only the end of a long log is uploaded. Before 0.1.125 the upload of a long log could fail instead.</li>
+<li>Kodi starts a new log each time it starts. If Kodi crashed or you restarted it, the log you need is <em>kodi.old.log</em>, next to <em>kodi.log</em>:
+no button uploads it, so <a href="/help/log/index.html#take-the-file-yourself">take the file</a>.</li>
+<li>If Elementum itself crashed, start it again: since 0.1.125 the reason is added to <em>elementum.log</em> at the next start.</li>
 </ul>
-<p>Kodi now writes everything to the log file.</p>
+<h2 id="3-get-the-log">3. Get the log<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard" aria-label="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg" aria-hidden="true"></i></button></span></h2>
+<h3 id="upload-it-from-the-web-ui">Upload it from the Web UI<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard" aria-label="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg" aria-hidden="true"></i></button></span></h3>
+<p>The easiest way, on any computer or phone in your network, with or without Kodi (since 0.1.124):</p>
+<ol>
+<li>Open <code>http://&lt;elementum address&gt;:65220/web/</code> (see <a href="/integrations/web-ui/index.html#open-it">how to find the address</a>) and choose <em>Settings</em>.</li>
+<li>Under <em>Support</em>, next to <em>Upload the log</em>, press <em>Elementum</em> or <em>Kodi</em>. <em>Kodi</em> is there only when a Kodi is connected.
+Elementum 0.1.124 has one button for both.</li>
+<li>Copy the link that appears.</li>
+</ol>
+<p><img src="/screenshots/webui-settings.png" alt="Support in the Web UI&rsquo;s settings">
+</p>
+<h3 id="upload-it-from-kodi">Upload it from Kodi<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard" aria-label="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg" aria-hidden="true"></i></button></span></h3>
+<p>In <em>Elementum → Configure → Advanced</em>, section <em>Logging</em>:</p>
+<table>
+  <thead>
+    <tr>
+      <th>Button</th>
+      <th>What it uploads</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Upload /debug/bundle (with kodi.log) to pastebin</strong></td>
+      <td>Kodi&rsquo;s log and debug information. <strong>Usually the one we need.</strong></td>
+    </tr>
+    <tr>
+      <td><strong>Upload /debug/elementum (with elementum.log) to pastebin</strong></td>
+      <td>Elementum&rsquo;s own log and debug information. Since 0.1.125.</td>
+    </tr>
+    <tr>
+      <td><strong>Upload /debug/all (no kodi.log) to pastebin</strong></td>
+      <td>Only debug information, <strong>no log</strong>. Send it only when asked.</td>
+    </tr>
+  </tbody>
+</table>
+<p>Elementum shows the link when it is done.</p>
+<h3 id="upload-it-from-the-tv-app">Upload it from the TV app<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard" aria-label="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg" aria-hidden="true"></i></button></span></h3>
+<p>With Elementum 0.1.125 and the TV app <strong>0.6.0</strong> or newer: <em>Settings → Upload the log</em>, then <em>Elementum</em> or <em>Kodi</em>. The link is shown on the TV.
+With an older app, open the Web UI on a phone or a computer: it is the same Elementum and the same log.</p>
+<h3 id="take-the-file-yourself">Take the file yourself<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard" aria-label="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg" aria-hidden="true"></i></button></span></h3>
+<p>Do this when Elementum does not start, the upload fails, or Kodi crashed:</p>
+<ul>
+<li><strong>Kodi&rsquo;s log:</strong> <a href="https://kodi.wiki/view/Log_file/Advanced#Location" rel="external">find <em>kodi.log</em></a> (and <em>kodi.old.log</em>),
+or install Kodi&rsquo;s own <a href="https://kodi.wiki/view/Log_file/Easy" rel="external">log uploader add-on</a> and run it.</li>
+<li><strong>Elementum&rsquo;s log:</strong> <em>elementum.log</em>, see <a href="/help/log/index.html#where-elementums-log-is">where it is</a>.</li>
+<li><strong>From a browser</strong>, while Elementum runs: open <code>http://&lt;elementum address&gt;:65220/debug/bundle</code> or <code>/debug/elementum</code>. It downloads the complete log, not only its end.</li>
+</ul>
+<p>Attach the file to the issue: drag it into the text field on GitHub. Don&rsquo;t paste a long log as text.</p>
+<h2 id="before-you-share-it">Before you share it<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard" aria-label="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg" aria-hidden="true"></i></button></span></h2>
+<p>An uploaded log is <strong>public</strong>: anyone with the link can read it.</p>
+<ul>
+<li>It can have names of torrents, file paths, network addresses, and tracker addresses, which on private trackers can include your passkey.</li>
+<li>Since 0.1.125, API keys, tokens and passwords Elementum recognizes are hidden in <strong>uploaded</strong> logs.
+In a file you take yourself or download from <code>/debug/...</code> they may not be. Look through it first.</li>
+<li>Logs from versions before 0.1.124 can contain Elementum&rsquo;s own login and password. If you shared one, change the password.</li>
+</ul>
+<p>When you are done, set <em>Log level</em> back to <em>Info</em> and turn off Kodi&rsquo;s debug logging.</p>
+<h2 id="where-elementums-log-is">Where Elementum&rsquo;s log is<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard" aria-label="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg" aria-hidden="true"></i></button></span></h2>
+<table>
+  <thead>
+    <tr>
+      <th>Elementum runs</th>
+      <th>Folder of <em>elementum.log</em></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>In Kodi</td>
+      <td><em>elementum_logs</em> in Kodi&rsquo;s temporary folder (<code>special://temp</code>).</td>
+    </tr>
+    <tr>
+      <td>On its own</td>
+      <td><em>logs</em> in Elementum&rsquo;s profile (<code>-profilePath</code>, or the folder of the settings file).</td>
+    </tr>
+    <tr>
+      <td>In <a href="/integrations/servers/index.html#docker">Docker</a></td>
+      <td>The <code>ELEMENTUM_DATA</code> volume.</td>
+    </tr>
+  </tbody>
+</table>
+<p><em>Log files path</em>, next to <em>Log level</em>, chooses another folder. The <code>-logPath</code> option sets the whole path of the file,
+and then nothing goes to the console or to Kodi&rsquo;s log.
+At 10 MB Elementum starts a new file. It keeps the last two, or five with <code>-logPath</code>.</p>
 <h2 id="debug-pages">Debug pages<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard" aria-label="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg" aria-hidden="true"></i></button></span></h2>
-<p>Elementum has a few HTTP pages with information about torrents, the system, and timings of common operations (very useful for developers):</p>
-<ul>
-<li><em>/debug/bundle</em> has all the debug information and the <em>kodi.log</em> file. It is the most complete log, and what we need to find a problem.</li>
-<li><em>/debug/all</em> has all the debug information <strong>without</strong> <em>kodi.log</em>: the system and the torrent engine, but not Kodi.</li>
-</ul>
-<p>To find the address of these pages:</p>
-<ul>
-<li>Open the Elementum add-on and choose <em>Status</em>.
-<img src="/screenshots/log1.png" alt="Elementum Status">
-</li>
-<li>The table shows the address, which can also be opened from other devices (if Kodi runs on another device in your network).
-<img src="/screenshots/log2.png" alt="Status output">
-</li>
-</ul>
-<h2 id="two-ways-to-get-a-log-file">Two ways to get a log file<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard" aria-label="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg" aria-hidden="true"></i></button></span></h2>
-<h3 id="the-easy-way">The easy way<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard" aria-label="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg" aria-hidden="true"></i></button></span></h3>
-<p>Use this if Elementum starts and you can browse it. Otherwise, see the <a href="/help/log/index.html#the-manual-way">manual way</a>.</p>
-<p>Elementum can upload the <em>/debug/bundle</em> or <em>/debug/all</em> log to a pastebin service:</p>
-<ul>
-<li>Open the Elementum settings, go to the <em>Advanced</em> tab and find the <em>Logging</em> section with the upload options.
-<img src="/screenshots/log3.png" alt="Elementum settings, Advanced tab">
-</li>
-<li>Elementum shows the URL of the uploaded log. Add it to your issue.</li>
-</ul>
-<p>Or in the Web UI: open <em>Settings → Support</em> and press <em>Upload the log</em>. It works without Kodi too: the log then has
-Elementum&rsquo;s own log file, if Elementum runs with <code>-logPath</code>.</p>
-<h3 id="the-manual-way">The manual way<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard" aria-label="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg" aria-hidden="true"></i></button></span></h3>
-<p>It takes a few more steps, at least the first time. Follow <a href="https://kodi.wiki/view/Log_file/Easy" rel="external">Kodi&rsquo;s guide</a>:
-install the log uploader add-on and run it to get a link to the uploaded log.
-Or <a href="https://kodi.wiki/view/Log_file/Advanced#Location" rel="external">find the log file</a> yourself and attach it to the issue.</p>
+<p>The upload buttons send these pages, which you can also open in a browser at <code>http://&lt;elementum address&gt;:65220</code>:</p>
+<table>
+  <thead>
+    <tr>
+      <th>Page</th>
+      <th>What is in it</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>/debug/bundle</code></td>
+      <td>Debug information and Kodi&rsquo;s log. Without Kodi it has Elementum&rsquo;s log instead, and with <code>-logPath</code> both.</td>
+    </tr>
+    <tr>
+      <td><code>/debug/elementum</code></td>
+      <td>Debug information and Elementum&rsquo;s own log. Since 0.1.125.</td>
+    </tr>
+    <tr>
+      <td><code>/debug/all</code></td>
+      <td>Only debug information: the torrent engine, timings and the state of the process.</td>
+    </tr>
+  </tbody>
+</table>
+<p><em>Elementum → Status</em> in Kodi shows their addresses:</p>
+<p><img src="/screenshots/log1.png" alt="Elementum Status">
+</p>
+<p><img src="/screenshots/log2.png" alt="Status output">
+</p>
 
   <footer class="footline">
   </footer>

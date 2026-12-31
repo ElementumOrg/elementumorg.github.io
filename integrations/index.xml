@@ -3,16 +3,23 @@
   <channel>
     <title>Use Elementum from outside :: Elementum</title>
     <link>/integrations/index.html</link>
-    <description>The JSON API, the TV app, the Web UI, servers and Docker, and how to keep it safe</description>
+    <description>The Web UI, the TV app, servers and Docker, the JSON API, Jellyfin, and how to keep it safe</description>
     <generator>Hugo</generator>
     <language>en-us</language>
     <atom:link href="/integrations/index.xml" rel="self" type="application/rss+xml" />
     <item>
-      <title>JSON API</title>
-      <link>/integrations/json-api/index.html</link>
+      <title>Web UI</title>
+      <link>/integrations/web-ui/index.html</link>
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
-      <guid>/integrations/json-api/index.html</guid>
-      <description>Browse, search, play and manage Elementum from your own app or script</description>
+      <guid>/integrations/web-ui/index.html</guid>
+      <description>Elementum in your browser: browse, search, play, torrents, TV channels, settings and logs</description>
+    </item>
+    <item>
+      <title>TV app</title>
+      <link>/integrations/tv-app/index.html</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>/integrations/tv-app/index.html</guid>
+      <description>Elementum on Samsung and LG TVs: install, connect, use the remote</description>
     </item>
     <item>
       <title>Docker and servers</title>
@@ -22,11 +29,18 @@
       <description>Run Elementum in Docker, as a Linux daemon or a Windows service, for Kodi or on its own</description>
     </item>
     <item>
-      <title>TV app</title>
-      <link>/integrations/tv-app/index.html</link>
+      <title>JSON API</title>
+      <link>/integrations/json-api/index.html</link>
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
-      <guid>/integrations/tv-app/index.html</guid>
-      <description>Elementum on Samsung and LG TVs: install, connect, use the remote</description>
+      <guid>/integrations/json-api/index.html</guid>
+      <description>Browse, search, play and manage Elementum from your own app or script</description>
+    </item>
+    <item>
+      <title>Jellyfin</title>
+      <link>/integrations/jellyfin/index.html</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>/integrations/jellyfin/index.html</guid>
+      <description>Elementum&#39;s library in Jellyfin, with playback and watched state</description>
     </item>
   </channel>
 </rss>

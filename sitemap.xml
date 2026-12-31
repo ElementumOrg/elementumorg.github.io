@@ -19,9 +19,6 @@
     <loc>/getting-started/installation/index.html</loc>
   </url>
   <url>
-    <loc>/integrations/json-api/index.html</loc>
-  </url>
-  <url>
     <loc>/configuration/elementum/kodi-settings/index.html</loc>
   </url>
   <url>
@@ -29,6 +26,9 @@
   </url>
   <url>
     <loc>/contribute/bundled-data/index.html</loc>
+  </url>
+  <url>
+    <loc>/integrations/web-ui/index.html</loc>
   </url>
   <url>
     <loc>/configuration/burst/index.html</loc>
@@ -46,19 +46,22 @@
     <loc>/configuration/index.html</loc>
   </url>
   <url>
-    <loc>/integrations/servers/index.html</loc>
-  </url>
-  <url>
     <loc>/burst/create/index.html</loc>
   </url>
   <url>
     <loc>/help/log/index.html</loc>
   </url>
   <url>
+    <loc>/integrations/tv-app/index.html</loc>
+  </url>
+  <url>
     <loc>/getting-started/ways-to-run/index.html</loc>
   </url>
   <url>
     <loc>/release-notes/context/index.html</loc>
+  </url>
+  <url>
+    <loc>/integrations/servers/index.html</loc>
   </url>
   <url>
     <loc>/getting-started/platforms-page/index.html</loc>
@@ -76,10 +79,10 @@
     <loc>/burst/index.html</loc>
   </url>
   <url>
-    <loc>/integrations/tv-app/index.html</loc>
+    <loc>/burst/override/index.html</loc>
   </url>
   <url>
-    <loc>/burst/override/index.html</loc>
+    <loc>/integrations/json-api/index.html</loc>
   </url>
   <url>
     <loc>/release-notes/lt2http/index.html</loc>
@@ -98,6 +101,9 @@
   </url>
   <url>
     <loc>/help/index.html</loc>
+  </url>
+  <url>
+    <loc>/integrations/jellyfin/index.html</loc>
   </url>
   <url>
     <loc>/burst/cloudflare/index.html</loc>

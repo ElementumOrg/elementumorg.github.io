@@ -19,7 +19,7 @@
     <meta property="article:section" content="Release notes">
     <meta itemprop="name" content="Elementum">
     <meta itemprop="description" content="plugin.video.elementum, from whatsnew.txt">
-    <meta itemprop="wordCount" content="9395">
+    <meta itemprop="wordCount" content="12596">
     <title>Elementum</title>
     <link href="/images/favicon.17e21708ef9569adad529152502f51273b612ca56178a45a31665c6ecfbe90ef.png" rel="icon" type="image/png">
     <link href="/css/auto-complete/auto-complete.min.19b8eb7faa53e727a407aa2d781e21185a35cfc9330628acc11df190f919f003.css" rel="stylesheet">
@@ -27,7 +27,7 @@
     <script src="/js/search-lunr.min.9897ffe790e716e8b90e4a9e200dce63c2603e69a9eec9bbdce6a483811ea180.js" defer></script>
     <script src="/js/search.min.4bcf60afa00d9f5c3adf08ff55811ce4cc679bd6d4b5747d674667994ee1debb.js" defer></script>
     <script type="application/json" id="R-search-config">{
-      "indexFile": "searchindex.en.min.43fff9ec0f7f917529e5832521a14fd68297e8a6c87de06f5e6465c79271c880.js"
+      "indexFile": "searchindex.en.min.f516316979774912a876605bb674d437fd9bdb13cd709f84cad40d616da56d0d.js"
     }</script>
     <script src="/js/lunr/lunr.min.75e90b6cec204a54a07060b42ec82f3816430c63ffd689d1e9771f469dc493dd.js" defer></script>
     <script src="/js/lunr/lunr.stemmer.support.min.5ff7b6bd53462911fc1311c09f654085b748338aced249e719c0b16fda0b90fb.js" defer></script>
@@ -145,9 +145,11 @@
             <li class="" data-nav-id="/burst/cookie-sync/index.html"><a class="padding" href="/burst/cookie-sync/index.html">Cookie sync</a></li>
             <li class="" data-nav-id="/burst/cloudflare/index.html"><a class="padding" href="/burst/cloudflare/index.html">Cloudflare-protected trackers</a></li></ul></li>
             <li class="" data-nav-id="/integrations/index.html"><label><input type="checkbox"><i class="fa-fw fas fa-chevron-right" aria-hidden="true"></i><span class="a11y-only">Submenu Use Elementum from outside</span></label><a class="padding default-animation" href="/integrations/index.html"><i class='fas fa-fw fa-plug'></i> Use Elementum from outside</a><ul class="collapsible-menu">
-            <li class="" data-nav-id="/integrations/json-api/index.html"><a class="padding" href="/integrations/json-api/index.html">JSON API</a></li>
+            <li class="" data-nav-id="/integrations/web-ui/index.html"><a class="padding" href="/integrations/web-ui/index.html">Web UI</a></li>
+            <li class="" data-nav-id="/integrations/tv-app/index.html"><a class="padding" href="/integrations/tv-app/index.html">TV app</a></li>
             <li class="" data-nav-id="/integrations/servers/index.html"><a class="padding" href="/integrations/servers/index.html">Docker and servers</a></li>
-            <li class="" data-nav-id="/integrations/tv-app/index.html"><a class="padding" href="/integrations/tv-app/index.html">TV app</a></li></ul></li>
+            <li class="" data-nav-id="/integrations/json-api/index.html"><a class="padding" href="/integrations/json-api/index.html">JSON API</a></li>
+            <li class="" data-nav-id="/integrations/jellyfin/index.html"><a class="padding" href="/integrations/jellyfin/index.html">Jellyfin</a></li></ul></li>
             <li class="" data-nav-id="/help/index.html"><label><input type="checkbox"><i class="fa-fw fas fa-chevron-right" aria-hidden="true"></i><span class="a11y-only">Submenu Help &amp; support</span></label><a class="padding default-animation" href="/help/index.html"><i class='fas fa-fw fa-life-ring'></i> Help &amp; support</a><ul class="collapsible-menu">
             <li class="" data-nav-id="/help/faq/index.html"><a class="padding" href="/help/faq/index.html">FAQ</a></li>
             <li class="" data-nav-id="/help/log/index.html"><a class="padding" href="/help/log/index.html">Making a log file</a></li>
@@ -253,6 +255,138 @@
 
 <h1 id="elementum">Elementum</h1>
 
+<h3 id="01125---2026-12-31">0.1.125 - 2026-12-31<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard" aria-label="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg" aria-hidden="true"></i></button></span></h3>
+<ul>
+<li>Pages of the add-on open faster in Kodi.</li>
+<li>Lists of movies and shows you opened before show up at once, also when their saved copy has expired: it is refreshed in the background, so you see the changes the next time you open the list.</li>
+<li>Lists of movies, shows, seasons and episodes you open for the first time load faster, most of all with images from fanart.tv or when episodes have no description in your language.</li>
+<li>The next page of a list of movies or shows is loaded in the background once the current page is shown, so it usually opens at once. The loading stops as soon as you open something else.</li>
+<li>Fixed lists opening in different views: the default view is now used in every list, also when you go back. Without a default view, the view you chose last stays for all lists of the same type.</li>
+<li>Fixed &ldquo;Default view&rdquo; in Trakt calendars, which changed the view of show lists, and in the menus of languages and countries, which did not save it.</li>
+<li>Choosing &ldquo;Default&rdquo; as the sorting of a list brings back its original order at once, before you had to open the list again. (Thanks to @andresiko)</li>
+<li>Fixed searching movies and shows by title: the last results could not be opened with more than 20 results per page, and with fewer the pages were still 20 long and an empty one could follow.</li>
+<li>Fixed posters, logos and other images in a wrong language: an image from fanart.tv in the second language no longer replaces one in your language, and your region counts too, for example Brazil or Portugal, Mexico or Spain.</li>
+<li>Fixed seasons showing the poster of the show or of another season when images from fanart.tv are used.</li>
+<li>Kodi gets the 10 best images of each kind to choose from instead of all of them, which makes lists a lot smaller.</li>
+<li>Web UI and the TV app: the watchlists on the home page load faster.</li>
+<li>&ldquo;My progress&rdquo; in Kodi and &ldquo;Next up&rdquo; in the Web UI and the TV app open much faster with Trakt when you have watched many shows: Trakt is asked for all of them together, not for each show. The saved list is refreshed after an hour instead of a day, so new episodes appear sooner.</li>
+<li>Trakt calendars and &ldquo;My progress&rdquo; need fewer requests to TMDB. The director and the writers of an episode can be missing there, as in the list of a season.</li>
+<li>Syncing the watched shows no longer waits until the saved copies of all these shows are refreshed.</li>
+<li>Starting an episode from a torrent with a single file no longer loads all the seasons of the show.</li>
+<li>Lists saved from TMDB are used again after a restart of Elementum, instead of mostly being requested anew.</li>
+<li>Lists no longer wait while the library is being refreshed, and refreshing a big library is faster.</li>
+<li>Fixed the Trakt movie watchlist, collection and lists staying empty for a while after a failed request to Trakt.</li>
+<li>Fixed marking a special (season 0) as watched or unwatched on Trakt, which did it for the whole show.</li>
+<li>Fixed Trakt calendars: movies in random order and sometimes missing, &ldquo;hide watched&rdquo; hiding what was not watched, and &ldquo;mark as watched&rdquo; marking another episode.</li>
+<li>Fixed changes to a Trakt list not showing for days in its shows after opening its movies, and the other way round.</li>
+<li>Fixed changes to a list not showing for days after a failed request to the tracker, in the other lists of MDBList after one of them was opened, and on the next pages of your own Trakt calendars.</li>
+<li>Fixed sorting Trakt lists of movies and shows by date when &ldquo;Use Trakt information in Trakt lists&rdquo; is on: they were sorted by title. (Thanks to @andresiko)</li>
+<li>Seasons and episodes can be sorted by date in Kodi. The Trakt calendars &ldquo;My Releases&rdquo; and &ldquo;All Releases&rdquo; are sorted by the day of the release on DVD, not in cinemas.</li>
+<li>Fixed &ldquo;My progress&rdquo; ignoring the sorting by air date when &ldquo;Use Trakt information in Trakt lists&rdquo; is on, and air dates of shows and episodes there being a day late for many shows, or 0001-01-01 when there is none yet.</li>
+<li>Fixed &ldquo;Delete item from start menu&rdquo; missing for Trakt lists of shows.</li>
+<li>Fixed a negative number of unwatched episodes in Trakt lists, for watched shows with episodes that are not aired yet.</li>
+<li>Fixed watched marks and list changes getting lost, and lists turning up empty for a while, after Trakt or TMDB answered that there were too many requests.</li>
+<li>Elementum keeps the watched state of movies and episodes itself, and Kodi and the tracker (Trakt, Simkl, MDBList, Scrob) follow it. What you mark as unwatched on the tracker becomes unwatched in Kodi and no longer comes back as watched, also if Kodi was off at that time.</li>
+<li>The first sync after this update unmarks nothing: what is still watched in Kodi is sent to the tracker once more, so mark it as unwatched after that sync.</li>
+<li>A change of the watched state made in Kodi counts when it is still there after 10 seconds, so refreshing an item in Kodi, which resets it, no longer marks it as unwatched on the tracker.</li>
+<li>A change of the watched state is kept and sent later if Kodi or the tracker can&rsquo;t be reached.</li>
+<li>If Kodi loses most of its watched states at once, Elementum restores them instead of removing them from the tracker.</li>
+<li>Fixed new movies and shows of a watchlist, collection or list never getting into the library if the list, TMDB or the library folder was not available during a sync.</li>
+<li>&ldquo;Remove from Elementum library, when item is deleted from Kodi library&rdquo; now works for shows too, not only for movies.</li>
+<li>Fixed marking a whole season or show as watched or unwatched not changing the Kodi library.</li>
+<li>Fixed requests to Kodi failing now and then while it reports changes, mostly during an update of its library.</li>
+<li>Fixed shows refreshed in Kodi missing in Elementum&rsquo;s library until its next full update.</li>
+<li>Fixed a change to a movie in Kodi, or its removal, sometimes being applied to a show or episode: they can have the same ID in Kodi.</li>
+<li>Fixed messages asking to authorize a tracker again (Trakt, Simkl, MDBList, Scrob) that is linked, but not the one chosen in the settings.</li>
+<li>Elementum writes its own log file, elementum.log, also when it runs without Kodi: in the &ldquo;elementum_logs&rdquo; folder of Kodi&rsquo;s temporary folder, or in &ldquo;logs&rdquo; next to its settings without Kodi. The folder can be changed in the Advanced category. A new file starts at 10 MB, and the last two are kept. After a crash, its reason is added at the next start.</li>
+<li>Uploading a log: choose Elementum&rsquo;s own log or Kodi&rsquo;s, in the add-on settings, the Web UI and the TV app. Long logs are cut to their end instead of failing, API keys, tokens and passwords are hidden, and a failed upload shows a message.</li>
+<li>Elementum no longer writes your API keys, tokens, passwords, cookies and the usual keys of private trackers to the logs.</li>
+<li>Moving finished downloads: files are moved as soon as they are downloaded, and the torrent stays in Elementum and keeps seeding from the new folder. Before, it was moved only after seeding and removed. Only playing or reading the torrent&rsquo;s files holds up the move.</li>
+<li>A moved torrent leaves the list when a seeding limit is reached. Its files in the folder for finished downloads are never deleted together with the torrent.</li>
+<li>Moving finished downloads no longer overwrites a file with the same name, deletes files of another torrent, or leaves half a file when copying to another disk fails. A copy starts only if there is enough free space.</li>
+<li>Of a RAR archive only the unpacked video is moved. The archive stays in the download folder and keeps seeding, before it was deleted.</li>
+<li>If a moved file is not there when Elementum starts, for example because its disk is not connected, the torrent stays paused instead of downloading the file again.</li>
+<li>Folders for finished downloads that are inside the download folder are no longer listed as leftover files.</li>
+<li>Seeking to a part of a video that is not downloaded yet takes about half the time, unless the memory storage is used.</li>
+<li>Fixed playback with the memory storage stopping for 10 to 20 seconds in the middle of a video or after a seek, and stopping for good shortly before the end when there are only a few seeders.</li>
+<li>The memory storage takes memory as the video arrives, not all of it when the playback starts.</li>
+<li>Playing a magnet with the file storage starts much faster when there are only a few seeders: Elementum dropped them once it knew the files, and connected to them again a minute later.</li>
+<li>Fixed a magnet sometimes failing with a timeout although its files were already known, mostly on slow devices.</li>
+<li>Playback starts sooner, most of all with torrents that have big pieces.</li>
+<li>Fixed the next episode of a season pack being downloaded a second time while it plays, with the memory storage.</li>
+<li>Fixed the start of the next episode in the same torrent: the previous episode got its position and progress (Thanks to @vasilky3), and the new one could miss its subtitles and its resume point and be removed after 15 minutes.</li>
+<li>Fixed seeking on some systems waiting for the beginning of the video each time, and stalls of playback when a video is read at several places at once or a part of it was dropped from the memory storage (Thanks to @vasilky3).</li>
+<li>Videos played in the Web UI, the TV app or another app have their next parts downloaded first, as in Kodi.</li>
+<li>Elementum uses much less of the processor when it has many torrents, and starts faster with them.</li>
+<li>Fixed files that were not selected being downloaded in torrents with more than 500 files.</li>
+<li>Fixed videos unpacked from RAR archives not being playable.</li>
+<li>Fixed a RAR archive not being unpacked again after the first try failed, for example because unrar was missing.</li>
+<li>Fixed a torrent added again right after its removal being removed too, and a crash during playback.</li>
+<li>Fixed endless reading of a video after its torrent was removed, which kept the processor busy.</li>
+<li>Fixed torrents being checked anew after a crash of Elementum while it was saving their state.</li>
+<li>Fixed broken characters in long names of torrents, mostly not in English, in the download progress.</li>
+<li>Fixed shows staying without episodes in Elementum&rsquo;s library after an update of the Kodi library.</li>
+<li>Fixed a movie removed from the library not being restored when Kodi has it again.</li>
+<li>Fixed a torrent found on several sites being listed several times instead of once with all its sites, mostly with The Pirate Bay.</li>
+<li>Fixed a torrent found on two private trackers using the address and key of the other one.</li>
+<li>Fixed torrents of private trackers finding no peers when the provider add-on sends its own list of trackers.</li>
+<li>Fixed searching for a wrong episode with both the built-in search and provider add-ons, in seasons that don&rsquo;t start with episode 1.</li>
+<li>Fixed web seeds and some tracker addresses getting lost, and equal search results coming in another order each time.</li>
+<li>A search no longer waits for a provider add-on that can&rsquo;t be started.</li>
+<li>The built-in search is faster: a site gets all its main queries at once, and of sites with a page for each torrent only the pages of the best results are opened.</li>
+<li>When the time of a built-in search is up, what the slow sites have found so far is shown too.</li>
+<li>Fixed icons of the sites missing in results and settings of the built-in search, when Kodi runs on another device than Elementum.</li>
+<li>Fixed a crash when searching for a movie or show without IDs of other sites on TMDB.</li>
+<li>Fixed titles like &ldquo;Scream&rdquo;, &ldquo;Camelot&rdquo; or &ldquo;Tsunami&rdquo; making a torrent look like a screener, a cam or a telesync recording.</li>
+<li>Lists open faster while other data is being saved, and starting a video no longer rebuilds the whole torrent history.</li>
+<li>Searching subtitles is faster when there are many, and for local videos it finds those made for exactly that file.</li>
+<li>Fixed error pages being saved as subtitles.</li>
+<li>Fixed the database staying closed until a restart when compacting it failed, and a failed backup replacing the last good one.</li>
+<li>Fixed Elementum not starting or using up all the memory with a damaged database, for example after a power cut: the backup is restored right at the start. A damaged database no longer replaces a good backup.</li>
+<li>The backup of the cache has only what can&rsquo;t be downloaded again. Before, it was as big as the cache itself, which took long on microSD cards.</li>
+<li>The cache file gets smaller again when most of it has expired, which also makes saving to it faster.</li>
+<li>What is saved of movies, shows and seasons takes less than half of the space and is read faster, which helps most on devices with a microSD card. It is requested anew once after this update.</li>
+<li>Fixed lists pinned to the menu disappearing, and play links in Jellyfin that could stop working after a restart. Clearing the cache keeps them too.</li>
+<li>Fixed new searches missing in the search history once it was full.</li>
+<li>Playback takes less work in Kodi, and Elementum keeps following it while the add-on is being updated or restarted.</li>
+<li>Changing the volume, moving through windows and scanning music in Kodi no longer send requests to Elementum.</li>
+<li>Starting Elementum with a big library, updating it and adding shows with many episodes write a lot less to the disk and are faster.</li>
+<li>Changing a movie in Kodi makes Elementum read only that movie, not all of them.</li>
+<li>Library files (.strm and .nfo) left empty by a power cut are written again.</li>
+<li>Fixed Elementum not noticing new items in the Kodi library when a scan ended during a playback, with &ldquo;Enable synchronization while playback&rdquo; turned off.</li>
+<li>Fixed movies and shows that can&rsquo;t be added to the library after the Kodi library was emptied, until a restart.</li>
+<li>Fixed a crash on an incomplete Antizapret list.</li>
+<li>Fixed search results sometimes getting the content of another .torrent file.</li>
+<li>Fixed the setting &ldquo;Cache downloaded torrent files after search&rdquo; doing nothing.</li>
+<li>Fixed requests waiting forever for a server that does not answer.</li>
+<li>Elementum checks the certificates of the services it uses, like Trakt, Simkl, MDBList, TMDB, OpenSubtitles and GitHub, so nobody on the way can read your logins or change the answers. It also works on old devices and with a wrong date after the start. Your own Scrob server needs a valid certificate too if you use it with https and a host name.</li>
+<li>If you protect Elementum with a login and password: Kodi&rsquo;s debug log no longer has the password, and the pages for developers (/debug/pprof and others), one of which showed it, need the login too. If you have uploaded such a log, change the password.</li>
+<li>Internal DNS: a blocked address of a site no longer holds up the connection, the next one is tried after 0.3 seconds. Fixed the list of OpenNIC servers and IPv6 addresses never being used.</li>
+<li>Kodi&rsquo;s check for updates in Elementum&rsquo;s repository is faster, and an add-on that can&rsquo;t be read for a moment no longer disappears from it. Fixed its missing images and changelogs.</li>
+<li>Fixed Elementum not stopping while a video or another long request was open.</li>
+<li>Fixed crashes on malformed torrents and magnets, on empty entries in Trakt lists, when reading saved lists and when episodes are removed in Kodi, and memory that was not freed after playback.</li>
+<li>Fixed a torrent missing after a restart when a power cut had left its .torrent file empty. The settings of the built-in search and the list of IPTV playlists are saved more safely too.</li>
+<li>Fixed the temporary folder being emptied with each change of the settings, which broke search results that were still open. In a folder you have chosen yourself Elementum only deletes its own files.</li>
+<li>Fixed about half of the searches by text not remembering the torrent you chose.</li>
+<li>Fixed the login, password or cookies of a site in the settings of the built-in search being erased when the keyboard was cancelled.</li>
+<li>Fixed the free space including what Linux keeps for the system, so a download could start that did not fit.</li>
+<li>Fixed choosing a network interface sometimes saving another one.</li>
+<li>Live TV: lists of channels open faster and need much less memory with big playlists, and big playlists are read faster.</li>
+<li>Web UI and the TV app: in TV channels the title and the buttons stay on the screen while the list scrolls, long lists stay fast, and Channel up and down (Page Up and Page Down in a browser) turn pages.</li>
+<li>Web UI and the TV app: TV channels opens where you left it: the playlist, the group, the sorting and the last channel. While a channel plays, Back closes its information first, and Channel up goes to the previous channel of the list.</li>
+<li>The library for Jellyfin is updated with less reading from the disk: only new and changed files are read.</li>
+<li>Kodi shows an error of Elementum at once, instead of repeating the request three times first.</li>
+<li>Fixed the 32-bit version of Elementum being installed on some 64-bit Android boxes, and &ldquo;linux_armv7_softfp&rdquo; chosen as the application platform type installing another version.</li>
+<li>Choosing the network interface of a VPN for torrents: torrents now also work when the VPN connects after Elementum was started, before they needed a restart of Elementum. As long as the VPN is not there, torrents have no connection at all.</li>
+<li>Fixed connections of torrents going around the VPN on Linux when its interface is chosen as the outgoing interface. Choose it as the listening interface too, so that everything goes through the VPN.</li>
+<li>Fixed half of the connections of torrents failing when the chosen outgoing interface also has an IPv6 address.</li>
+<li>Fixed the custom server for the internal DNS not being used. If one of the DNS servers blocks a site, the answer of another one is used.</li>
+<li>Fixed requests going around your proxy when its login or password has characters like # or /. Enter them as they are.</li>
+<li>The internal proxy only accepts requests from your local network, VPN and Kodi. It has no password, so before anyone could use it on a device that can be reached from the internet.</li>
+<li>Elementum is built with Go 1.27.5, which fixes six security problems in its network code. Most of them allowed a server or another device to make Elementum use a lot of the processor or memory.</li>
+<li>Pages and searches load faster with Antizapret: a site is looked up once in 10 minutes, not for each request. The last list of blocked sites is used if there is no connection to its server.</li>
+<li>Fixed Elementum answering with errors when only a password is set for it, without a login.</li>
+</ul>
 <h3 id="01124---2026-12-29">0.1.124 - 2026-12-29<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard" aria-label="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg" aria-hidden="true"></i></button></span></h3>
 <ul>
 <li>Fixed buffering staying at 98-99% for up to a minute while many seeds are connected, mostly for the next episode of a season pack with memory storage. (Thanks to @KieranDevvs)</li>
@@ -371,6 +505,7 @@
 <li>Simkl &ldquo;My Lists&rdquo; now shows your library by status, like &ldquo;My Movies&rdquo; and &ldquo;My TV Shows&rdquo; on simkl.com: Watching, Plan to Watch, On Hold, Completed and Dropped, followed by custom lists for PRO and VIP accounts. These lists can also be selected for library sync. (#1198)</li>
 <li>Simkl now has &ldquo;My Collection&rdquo; in Movies and TV Shows: your whole Simkl library in every status together, like Trakt collection. It can be synced into the Kodi library with &ldquo;Sync items from collections into Kodi library&rdquo;. Adding to collection adds to Plan to Watch, removing from it is done on simkl.com. (#1198)</li>
 <li>Fixed Elementum not starting on systems with a slow or unresponsive DNS server (e.g. a broken IPv6 DNS from the router): built-in DNS-over-HTTPS providers no longer depend on system DNS to start.</li>
+<li>Added Slovenian translation. (Thanks to @CiRiL66)</li>
 </ul>
 <h3 id="01117---2026-11-02">0.1.117 - 2026-11-02<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard" aria-label="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg" aria-hidden="true"></i></button></span></h3>
 <ul>
@@ -462,6 +597,7 @@
 <li>Fixed the issue of handling episodes with empty AirDate. (Thanks to @antonsoroko)</li>
 <li>Multiple changes for customizing file selection from external addons. (Thanks to @sk8ordi3)</li>
 <li>Fixed context actions for Elementum that runs with authentication. (Thanks to @antonsoroko)</li>
+<li>Updated Ukrainian translation. (Thanks to @stas-demydiuk)</li>
 <li>Changed selection of listen interface and handling of changed ports.</li>
 </ul>
 <h3 id="01112---2025-09-14">0.1.112 - 2025-09-14<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard" aria-label="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg" aria-hidden="true"></i></button></span></h3>

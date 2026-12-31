@@ -19,7 +19,7 @@
     <meta property="article:section" content="Getting started">
     <meta itemprop="name" content="Ways to run Elementum :: Elementum">
     <meta itemprop="description" content="Kodi add-on, server for Kodi, standalone, Docker, and server for other apps">
-    <meta itemprop="wordCount" content="338">
+    <meta itemprop="wordCount" content="365">
     <title>Ways to run Elementum :: Elementum</title>
     <link href="/images/favicon.17e21708ef9569adad529152502f51273b612ca56178a45a31665c6ecfbe90ef.png" rel="icon" type="image/png">
     <link href="/css/auto-complete/auto-complete.min.19b8eb7faa53e727a407aa2d781e21185a35cfc9330628acc11df190f919f003.css" rel="stylesheet">
@@ -27,7 +27,7 @@
     <script src="/js/search-lunr.min.9897ffe790e716e8b90e4a9e200dce63c2603e69a9eec9bbdce6a483811ea180.js" defer></script>
     <script src="/js/search.min.4bcf60afa00d9f5c3adf08ff55811ce4cc679bd6d4b5747d674667994ee1debb.js" defer></script>
     <script type="application/json" id="R-search-config">{
-      "indexFile": "searchindex.en.min.43fff9ec0f7f917529e5832521a14fd68297e8a6c87de06f5e6465c79271c880.js"
+      "indexFile": "searchindex.en.min.f516316979774912a876605bb674d437fd9bdb13cd709f84cad40d616da56d0d.js"
     }</script>
     <script src="/js/lunr/lunr.min.75e90b6cec204a54a07060b42ec82f3816430c63ffd689d1e9771f469dc493dd.js" defer></script>
     <script src="/js/lunr/lunr.stemmer.support.min.5ff7b6bd53462911fc1311c09f654085b748338aced249e719c0b16fda0b90fb.js" defer></script>
@@ -145,9 +145,11 @@
             <li class="" data-nav-id="/burst/cookie-sync/index.html"><a class="padding" href="/burst/cookie-sync/index.html">Cookie sync</a></li>
             <li class="" data-nav-id="/burst/cloudflare/index.html"><a class="padding" href="/burst/cloudflare/index.html">Cloudflare-protected trackers</a></li></ul></li>
             <li class="" data-nav-id="/integrations/index.html"><label><input type="checkbox"><i class="fa-fw fas fa-chevron-right" aria-hidden="true"></i><span class="a11y-only">Submenu Use Elementum from outside</span></label><a class="padding default-animation" href="/integrations/index.html"><i class='fas fa-fw fa-plug'></i> Use Elementum from outside</a><ul class="collapsible-menu">
-            <li class="" data-nav-id="/integrations/json-api/index.html"><a class="padding" href="/integrations/json-api/index.html">JSON API</a></li>
+            <li class="" data-nav-id="/integrations/web-ui/index.html"><a class="padding" href="/integrations/web-ui/index.html">Web UI</a></li>
+            <li class="" data-nav-id="/integrations/tv-app/index.html"><a class="padding" href="/integrations/tv-app/index.html">TV app</a></li>
             <li class="" data-nav-id="/integrations/servers/index.html"><a class="padding" href="/integrations/servers/index.html">Docker and servers</a></li>
-            <li class="" data-nav-id="/integrations/tv-app/index.html"><a class="padding" href="/integrations/tv-app/index.html">TV app</a></li></ul></li>
+            <li class="" data-nav-id="/integrations/json-api/index.html"><a class="padding" href="/integrations/json-api/index.html">JSON API</a></li>
+            <li class="" data-nav-id="/integrations/jellyfin/index.html"><a class="padding" href="/integrations/jellyfin/index.html">Jellyfin</a></li></ul></li>
             <li class="" data-nav-id="/help/index.html"><label><input type="checkbox"><i class="fa-fw fas fa-chevron-right" aria-hidden="true"></i><span class="a11y-only">Submenu Help &amp; support</span></label><a class="padding default-animation" href="/help/index.html"><i class='fas fa-fw fa-life-ring'></i> Help &amp; support</a><ul class="collapsible-menu">
             <li class="" data-nav-id="/help/faq/index.html"><a class="padding" href="/help/faq/index.html">FAQ</a></li>
             <li class="" data-nav-id="/help/log/index.html"><a class="padding" href="/help/log/index.html">Making a log file</a></li>
@@ -286,7 +288,7 @@ Running inside Kodi is one way to use it, not the only one.</p>
       <td><strong>Standalone</strong></td>
       <td>You start the binary with <code>-configPath</code>. No Kodi and no parent process needed.</td>
       <td>A <a href="/configuration/elementum/command-line/index.html#settings-file">settings file</a> (JSON or YAML).</td>
-      <td>A NAS or a server, used by <a href="/integrations/index.html">other apps</a>.</td>
+      <td>A NAS or a server, used in the <a href="/integrations/web-ui/index.html">Web UI</a>, the TV app and <a href="/integrations/index.html">other apps</a>.</td>
     </tr>
     <tr>
       <td><strong>Docker</strong></td>
@@ -303,14 +305,15 @@ Running inside Kodi is one way to use it, not the only one.</p>
   </tbody>
 </table>
 <p>Everything is served on one port (<code>65220</code> by default, <code>-localPort</code>): the <a href="/integrations/json-api/index.html">JSON API</a> under <code>/api</code>,
-the routes the Kodi add-on uses, the torrent <a href="/integrations/index.html#web-ui">Web UI</a> under <code>/web</code>, and the files being streamed.</p>
+the routes the Kodi add-on uses, the <a href="/integrations/web-ui/index.html">Web UI</a> under <code>/web/</code>, and the files being streamed.</p>
 <h2 id="what-needs-kodi">What needs Kodi<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard" aria-label="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg" aria-hidden="true"></i></button></span></h2>
-<p>Most of Elementum works without Kodi:</p>
+<p>Most of Elementum works without Kodi, in the <a href="/integrations/web-ui/index.html">Web UI</a>, the TV app or another client:</p>
 <ul>
 <li>browsing and searching movies and shows, people, genres and lists;</li>
 <li><strong>torrent search</strong>, with the <a href="/burst/builtin/index.html">built-in search</a> (Elementum 0.1.120 and later);</li>
 <li>tracker lists and linking a Trakt, Simkl, MDBList or Scrob account;</li>
-<li>the Elementum library, watched state, torrents, and playback in a client app.</li>
+<li>the Elementum library, watched state, torrents, and playback in a browser or a client app;</li>
+<li>TV channels, all settings, and uploading Elementum&rsquo;s log.</li>
 </ul>
 <p>These need a Kodi:</p>
 <ul>

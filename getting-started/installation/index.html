@@ -19,7 +19,7 @@
     <meta property="article:section" content="Getting started">
     <meta itemprop="name" content="Installation :: Elementum">
     <meta itemprop="description" content="Install Elementum in Kodi">
-    <meta itemprop="wordCount" content="232">
+    <meta itemprop="wordCount" content="245">
     <title>Installation :: Elementum</title>
     <link href="/images/favicon.17e21708ef9569adad529152502f51273b612ca56178a45a31665c6ecfbe90ef.png" rel="icon" type="image/png">
     <link href="/css/auto-complete/auto-complete.min.19b8eb7faa53e727a407aa2d781e21185a35cfc9330628acc11df190f919f003.css" rel="stylesheet">
@@ -27,7 +27,7 @@
     <script src="/js/search-lunr.min.9897ffe790e716e8b90e4a9e200dce63c2603e69a9eec9bbdce6a483811ea180.js" defer></script>
     <script src="/js/search.min.4bcf60afa00d9f5c3adf08ff55811ce4cc679bd6d4b5747d674667994ee1debb.js" defer></script>
     <script type="application/json" id="R-search-config">{
-      "indexFile": "searchindex.en.min.43fff9ec0f7f917529e5832521a14fd68297e8a6c87de06f5e6465c79271c880.js"
+      "indexFile": "searchindex.en.min.f516316979774912a876605bb674d437fd9bdb13cd709f84cad40d616da56d0d.js"
     }</script>
     <script src="/js/lunr/lunr.min.75e90b6cec204a54a07060b42ec82f3816430c63ffd689d1e9771f469dc493dd.js" defer></script>
     <script src="/js/lunr/lunr.stemmer.support.min.5ff7b6bd53462911fc1311c09f654085b748338aced249e719c0b16fda0b90fb.js" defer></script>
@@ -145,9 +145,11 @@
             <li class="" data-nav-id="/burst/cookie-sync/index.html"><a class="padding" href="/burst/cookie-sync/index.html">Cookie sync</a></li>
             <li class="" data-nav-id="/burst/cloudflare/index.html"><a class="padding" href="/burst/cloudflare/index.html">Cloudflare-protected trackers</a></li></ul></li>
             <li class="" data-nav-id="/integrations/index.html"><label><input type="checkbox"><i class="fa-fw fas fa-chevron-right" aria-hidden="true"></i><span class="a11y-only">Submenu Use Elementum from outside</span></label><a class="padding default-animation" href="/integrations/index.html"><i class='fas fa-fw fa-plug'></i> Use Elementum from outside</a><ul class="collapsible-menu">
-            <li class="" data-nav-id="/integrations/json-api/index.html"><a class="padding" href="/integrations/json-api/index.html">JSON API</a></li>
+            <li class="" data-nav-id="/integrations/web-ui/index.html"><a class="padding" href="/integrations/web-ui/index.html">Web UI</a></li>
+            <li class="" data-nav-id="/integrations/tv-app/index.html"><a class="padding" href="/integrations/tv-app/index.html">TV app</a></li>
             <li class="" data-nav-id="/integrations/servers/index.html"><a class="padding" href="/integrations/servers/index.html">Docker and servers</a></li>
-            <li class="" data-nav-id="/integrations/tv-app/index.html"><a class="padding" href="/integrations/tv-app/index.html">TV app</a></li></ul></li>
+            <li class="" data-nav-id="/integrations/json-api/index.html"><a class="padding" href="/integrations/json-api/index.html">JSON API</a></li>
+            <li class="" data-nav-id="/integrations/jellyfin/index.html"><a class="padding" href="/integrations/jellyfin/index.html">Jellyfin</a></li></ul></li>
             <li class="" data-nav-id="/help/index.html"><label><input type="checkbox"><i class="fa-fw fas fa-chevron-right" aria-hidden="true"></i><span class="a11y-only">Submenu Help &amp; support</span></label><a class="padding default-animation" href="/help/index.html"><i class='fas fa-fw fa-life-ring'></i> Help &amp; support</a><ul class="collapsible-menu">
             <li class="" data-nav-id="/help/faq/index.html"><a class="padding" href="/help/faq/index.html">FAQ</a></li>
             <li class="" data-nav-id="/help/log/index.html"><a class="padding" href="/help/log/index.html">Making a log file</a></li>
@@ -270,8 +272,8 @@
 </p>
 
 
-<div role="note" aria-labelledby="R-box-label-df9dec32fda0c3e45269edc9b524cde5" class="box cstyle callout note">
-  <div id="R-box-label-df9dec32fda0c3e45269edc9b524cde5" class="box-label">
+<div role="note" aria-labelledby="R-box-label-52d6b400177b1a929b49d0ce8eb8bcec" class="box cstyle callout note">
+  <div id="R-box-label-52d6b400177b1a929b49d0ce8eb8bcec" class="box-label">
     <i class="fa-fw fas fa-exclamation-circle" aria-hidden="true"></i> 
     Note
   </div>
@@ -287,9 +289,8 @@ then in Kodi open <em>Add-ons → Install from zip file</em> and choose the down
 <p>Open <em>Add-ons → Install from repository → ElementumOrg repository</em> and install:</p>
 <ul>
 <li><strong>Elementum</strong> (<em>Video add-ons</em>): the add-on itself.</li>
-<li><strong>Elementum Burst</strong> (<em>Program add-ons</em>): searches torrent providers. Elementum installs it by itself if no search add-on is there.
-Since 0.1.120 Elementum can also search on its own: set <em>Elementum → Configure → Providers → Search torrents with</em> to <em>Built-in search</em>
-and choose providers in <em>Built-in search settings</em> in Elementum&rsquo;s main menu. See <a href="/burst/index.html">Torrent search</a>.</li>
+<li><strong>Elementum Burst</strong> (<em>Program add-ons</em>, optional): an add-on that searches torrent providers. Since 0.1.122 you don&rsquo;t need it: Elementum searches with its
+<a href="/burst/builtin/index.html">built-in search</a>. See <a href="/burst/index.html#which-search-is-used">Which search is used</a>.</li>
 <li><strong>Elementum Context</strong> (<em>Context menus</em>, optional): adds &ldquo;Elementum&rdquo; items to the context menu of your Kodi library.</li>
 </ul>
 <p>You can also install the Elementum zip from <a href="/getting-started/platforms-page/index.html">Downloads</a> directly. Use the <em>all-in-one</em> zip, it works on every platform.</p>
@@ -298,7 +299,9 @@ and choose providers in <em>Built-in search settings</em> in Elementum&rsquo;s m
 </p>
 <h2 id="next-steps">Next steps<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard" aria-label="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg" aria-hidden="true"></i></button></span></h2>
 <ul>
+<li>Choose where to search: <em>Built-in search settings</em> in Elementum&rsquo;s main menu. Some public providers are on already; private ones need your login.</li>
 <li>Go through the <a href="/configuration/elementum/kodi-settings/index.html">settings</a>, especially <em>General → Storage</em> and the <em>Tracking</em> service.</li>
+<li>Open the <a href="/integrations/web-ui/index.html">Web UI</a> on your computer or phone: settings and torrents are easier to manage there.</li>
 <li>If something doesn&rsquo;t work, check the <a href="/help/faq/index.html">FAQ</a> or <a href="/help/index.html">get help</a>.</li>
 </ul>
 
